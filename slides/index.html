@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="../favicon.png">
+<title>Results Seminar Slides</title>
+<style>
+  /* Look of the UGM slide template used for the proposal seminar: white slides, navy titles, yellow rule, navy footer bar.
+     Every slide is drawn on a fixed 1280 x 720 stage that is scaled to the window; printing gives one slide per page.
+     Wording rule: plain words that can be said aloud; few slides, each one filled; technical names only where the audience needs them. */
+  :root {
+    --navy: #00446a; --navy-bar: #06486e; --yellow: #ffd200; --gold: #c9a300;
+    --ink: #1c2530; --ink-2: #55606b; --rule: #dfe6ec; --axis: #b9c4cd; --tint: #eaf3f9; --tint-y: #fffbe9; --room: #1b1d21;
+    --c-baseline: #898781; --c-deepsort: #2a78d6; --c-bytetrack: #eb6834; --c-botsort: #1baf7a;
+  }
+  html, body { height: 100%; margin: 0; background: var(--room); overflow: hidden; font-family: Arial, Helvetica, sans-serif; color: var(--ink); }
+  #stage { position: absolute; left: 50%; top: 50%; width: 1280px; height: 720px; transform: translate(-50%, -50%); }
+  .slide { position: absolute; inset: 0; box-sizing: border-box; background: #ffffff; padding: 24px 44px 58px;
+           display: none; flex-direction: column; gap: 14px; font-size: 21px; line-height: 1.4; overflow: hidden; }
+  .slide.active { display: flex; }
+  .kicker { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
+  h1 { font-size: 38px; line-height: 1.18; margin: 0; font-weight: 700; color: var(--navy); }
+  h2 { font-size: 36px; line-height: 1.15; margin: 0; font-weight: 700; color: var(--navy); max-width: 960px; text-wrap: balance; }
+  h3 { font-size: 21px; margin: 0; font-weight: 700; color: var(--navy); }
+  p { margin: 0; }
+  .muted { color: var(--ink-2); }
+  .small { font-size: 18px; }
+  .logo { position: absolute; top: 20px; right: 44px; width: 184px; height: auto; }
+  .yrule { width: 916px; height: 4px; background: var(--yellow); border-radius: 2px; flex: none; }
+  .body { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 16px; justify-content: center; }
+  .cols { display: grid; gap: 24px; align-items: start; }
+  .c2 { grid-template-columns: 1fr 1fr; } .c3 { grid-template-columns: repeat(3, 1fr); align-items: stretch; } .c-wide { grid-template-columns: 1.5fr 1fr; align-items: center; }
+  .card { background: #ffffff; border: 1px solid var(--rule); border-left: 8px solid var(--navy); border-radius: 10px; padding: 14px 18px;
+          display: flex; flex-direction: column; gap: 6px; box-shadow: 0 2px 5px rgba(0, 40, 70, 0.10); }
+  .card.y { border-left-color: var(--gold); background: var(--tint-y); }
+  ul, ol { margin: 0; padding-left: 26px; display: flex; flex-direction: column; gap: 8px; }
+  .takeaway { background: var(--navy); color: #ffffff; font-weight: 700; border-radius: 10px; padding: 12px 20px; font-size: 20px; align-self: center; text-align: center; }
+  .takeaway em { color: var(--yellow); font-style: normal; }
+  .foot { position: absolute; left: 0; right: 0; bottom: 0; height: 40px; background: var(--navy-bar); color: #ffffff; display: flex; align-items: center;
+          justify-content: space-between; font-size: 11px; letter-spacing: 0.04em; padding-left: 40px; }
+  .foot b { align-self: stretch; width: 62px; background: var(--yellow); color: var(--navy); display: flex; align-items: center; justify-content: center; font-size: 12px; }
+  .dot { display: inline-block; width: 13px; height: 13px; border-radius: 3px; flex: none; }
+  .bg-baseline { background: var(--c-baseline); } .bg-deepsort { background: var(--c-deepsort); }
+  .bg-bytetrack { background: var(--c-bytetrack); } .bg-botsort { background: var(--c-botsort); }
+
+  .title-slide { padding: 0; }
+  .title-slide .art { position: absolute; left: 0; top: 0; height: 720px; width: auto; }
+  .title-slide .strip { position: absolute; right: 0; top: 0; bottom: 0; width: 60px; background: linear-gradient(var(--yellow) 200px, var(--navy) 200px); }
+  .title-slide .text { position: absolute; left: 660px; right: 84px; top: 96px; display: flex; flex-direction: column; gap: 22px; }
+  .title-slide .bar { width: 86px; height: 5px; background: var(--yellow); }
+  .title-slide .who { display: flex; flex-direction: column; gap: 14px; font-size: 17px; }
+  .title-slide .who strong { color: var(--navy); font-size: 19px; }
+  .title-slide .site { position: absolute; right: 168px; top: 632px; font-size: 16px; color: var(--navy); }
+
+  .agenda { display: grid; grid-template-columns: 44px 1fr; gap: 14px 16px; align-items: center; max-width: 900px; }
+  .agenda b { width: 44px; height: 44px; border-radius: 50%; background: var(--navy); color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+  .agenda b.y { background: var(--yellow); color: var(--navy); }
+  .agenda span { background: var(--tint); border-radius: 8px; padding: 10px 16px; color: var(--navy); box-shadow: 0 2px 4px rgba(0, 40, 70, 0.12); }
+  .agenda span.y { background: #fff6dc; }
+
+  .pipeline { display: flex; align-items: stretch; gap: 10px; }
+  .step { flex: 1; background: var(--tint); border-radius: 8px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; font-size: 16px; color: var(--ink-2); }
+  .step strong { font-size: 20px; color: var(--navy); }
+  .step.swap { background: #fff6dc; box-shadow: inset 0 4px 0 var(--yellow); }
+  .arrow { align-self: center; color: var(--axis); font-size: 24px; }
+  .chip { display: flex; align-items: center; gap: 8px; color: var(--ink); font-size: 17px; }
+
+  .bars { display: flex; flex-direction: column; gap: 12px; }
+  .bar-row { display: grid; grid-template-columns: 180px 1fr 90px; align-items: center; gap: 16px; }
+  .bar-label { display: flex; align-items: center; gap: 10px; font-size: 21px; }
+  .bar-track { height: 28px; border-left: 1px solid var(--axis); background: linear-gradient(to right, var(--rule) 1px, transparent 1px) 0 0 / 25% 100%; }
+  .bar { display: block; height: 100%; border-radius: 0 5px 5px 0; }
+  .bar-value { font-variant-numeric: tabular-nums; font-size: 23px; font-weight: 700; text-align: right; }
+  .scale-note { font-size: 13px; color: var(--ink-2); }
+  .stack { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .c2 .bar-row { grid-template-columns: 150px 1fr 80px; }
+  /* slides with little content: bigger type and more air inside the blocks, so the slide is filled */
+  .roomy { font-size: 24px; gap: 26px; }
+  .roomy .small { font-size: 21px; } .roomy h3 { font-size: 24px; } .roomy .card { padding: 18px 22px; gap: 8px; }
+  .roomy .step { font-size: 19px; padding: 18px 16px; } .roomy .step strong { font-size: 24px; }
+  .roomy table { font-size: 23px; } .roomy td { padding: 13px 14px 13px 0; } .roomy th { font-size: 17px; }
+  .roomy .bars { gap: 14px; } .roomy .bar-track { height: 32px; } .roomy .big b { font-size: 48px; } .roomy .big span { font-size: 19px; }
+  .roomy .takeaway { font-size: 23px; } .roomy ol { gap: 18px; }
+  .airy td { padding: 22px 14px 22px 0; }
+
+  table { border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 18px; width: 100%; }
+  th, td { padding: 7px 14px 7px 0; text-align: right; border-bottom: 1px solid var(--rule); }
+  th:first-child, td:first-child, td.l, th.l { text-align: left; }
+  th { font-weight: 700; color: var(--navy); font-size: 15px; }
+  #tb-track-all th:nth-child(2), #tb-track-all td:nth-child(2) { text-align: left; }
+  .name { display: inline-flex; align-items: center; gap: 8px; }
+
+  .bigs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .big { display: flex; flex-direction: column; gap: 4px; background: var(--tint); border-radius: 10px; padding: 14px 18px; }
+  .big b { font-size: 44px; font-variant-numeric: tabular-nums; line-height: 1.1; color: var(--navy); }
+  .big span { font-size: 17px; color: var(--ink-2); }
+
+  video { width: 100%; aspect-ratio: 16 / 9; background: #0b0b0b; border-radius: 6px; display: block; }
+  .media { display: grid; grid-template-columns: 850px 1fr; gap: 26px; align-items: center; }
+  .media ul { font-size: 19px; }
+  figure { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+  figure img { width: 100%; height: auto; border-radius: 4px; display: block; background: var(--rule); }
+  figcaption { font-size: 16px; color: var(--ink-2); display: flex; align-items: center; gap: 8px; }
+  .fig { max-height: 400px; width: auto; max-width: 100%; justify-self: center; border: 1px solid var(--rule); border-radius: 6px; }
+  .status { font-size: 14px; padding: 2px 8px; border-radius: 4px; background: var(--tint); color: var(--navy); white-space: nowrap; font-weight: 700; }
+  .status.wait { background: #fff0c2; color: #6b4a00; }
+  /* demo cue: a picture of the demo page; a click opens it in a new tab (full link, so it also works from the PDF) */
+  .demo { position: relative; display: block; border-radius: 6px; overflow: hidden; }
+  .demo img { width: 100%; display: block; }
+  .demo .go { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: var(--yellow); color: var(--navy);
+              font-weight: 700; font-size: 26px; padding: 14px 28px; border-radius: 10px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35); white-space: nowrap; }
+  .demo .where { position: absolute; left: 0; right: 0; bottom: 0; background: rgba(0, 40, 66, 0.86); color: #ffffff; font-size: 16px; padding: 8px 14px; }
+  .qr { display: flex; align-items: center; gap: 22px; }
+  .qr svg { width: 150px; height: 150px; border: 1px solid var(--rule); border-radius: 6px; }
+  .link { font-size: 18px; color: var(--navy); font-weight: 700; }
+
+  #nav { position: fixed; left: 50%; bottom: 6px; transform: translateX(-50%); display: flex; gap: 6px; z-index: 5; opacity: 0.6; }
+  @media (hover: hover) { #nav { opacity: 0; } #nav:hover, #nav:focus-within { opacity: 1; } }
+  #nav button { font: 700 16px Arial, sans-serif; width: 40px; height: 34px; border-radius: 4px; border: 1px solid #5b5e66; background: #2a2d33; color: #ffffff; cursor: pointer; }
+  #nav button:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+
+  @page { size: 1280px 720px; margin: 0; }
+  @media print {
+    html, body { height: auto; overflow: visible; background: #ffffff; }
+    #stage { position: static; transform: none !important; width: 1280px; height: auto; }
+    .slide { display: flex !important; position: relative; inset: auto; width: 1280px; height: 720px; break-after: page; }
+    #nav { display: none; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <section class="slide title-slide" data-part="">
+    <img class="art" src="assets/title-art.png" alt="Universitas Gadjah Mada">
+    <div class="strip"></div>
+    <div class="text">
+      <h1>A Comparative Analysis of YOLO and DeepSORT-based Tracking Combinations for Customer Movement Heatmap in Retail Environments</h1>
+      <div class="bar"></div>
+      <div class="who">
+        <span><b>Advisor</b>: Prof. Drs. Agus Harjoko, M.Sc., Ph.D.</span>
+        <strong>R. Raghda Hassa Parardhya Cornika</strong>
+        <span>Undergraduate Thesis, Results Seminar<br>Electronics and Instrumentation Study Program<br>Universitas Gadjah Mada, 2026</span>
+      </div>
+    </div>
+    <span class="site">ugm.ac.id</span>
+  </section>
+
+  <section class="slide" data-part="Overview">
+    <h2>Presentation Overview</h2>
+    <div class="body">
+      <div class="agenda">
+        <b>1</b><span>Background and gap</span>
+        <b class="y">2</b><span class="y">Method</span>
+        <b>3</b><span>Results and discussion</span>
+        <b class="y">4</b><span class="y">Summary and next steps</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-part="Introduction">
+    <span class="kicker">Chapters I and II · Background and gap</span>
+    <h2>Why This Study?</h2>
+    <div class="body">
+      <div class="cols c3">
+        <div class="card"><h3>Most shops are offline</h3><p class="small">57.98% of businesses sell only offline (BPS, 2024).</p></div>
+        <div class="card y"><h3>A heatmap shows the busy areas</h3><p class="small">Where customers walk and stop.</p></div>
+        <div class="card"><h3>CCTV is already there</h3><p class="small">No new sensors needed.</p></div>
+      </div>
+      <table>
+        <thead><tr><th class="l" style="width:50%">Earlier studies (Shili et al., 2024; Şimşek and Tekbaş, 2024)</th><th class="l">This thesis</th></tr></thead>
+        <tbody>
+          <tr><td>Use one tracker only (DeepSORT)</td><td class="l">Compares DeepSORT, ByteTrack and BoT-SORT</td></tr>
+          <tr><td>Report detection scores, not tracking scores</td><td class="l">Reports tracking scores: HOTA, MOTA, IDF1</td></tr>
+          <tr><td>Check the heatmap by eye</td><td class="l">Scores each heatmap and links it to tracking</td></tr>
+        </tbody>
+      </table>
+      <p class="takeaway">Does the <em>choice of tracker</em> matter for the heatmap?</p>
+    </div>
+  </section>
+
+  <section class="slide" data-part="Methodology">
+    <span class="kicker">Chapter III · Method</span>
+    <h2>Only the Tracker Changes</h2>
+    <div class="body roomy">
+      <div class="pipeline">
+        <div class="step"><strong>Video</strong>MOT20, MOT17</div><span class="arrow">→</span>
+        <div class="step"><strong>YOLOv8n</strong>Finds the people</div><span class="arrow">→</span>
+        <div class="step swap"><strong>Tracker</strong>One of three, or none</div><span class="arrow">→</span>
+        <div class="step"><strong>Heatmap</strong>Where people walk</div><span class="arrow">→</span>
+        <div class="step"><strong>Score</strong>Compare with the correct answer</div>
+      </div>
+      <div class="cols c3">
+        <div class="card" style="border-left-color:var(--c-deepsort)"><h3>DeepSORT (2017)</h3><p class="small"><b>Movement</b> + <b>how the person looks</b></p></div>
+        <div class="card" style="border-left-color:var(--c-bytetrack)"><h3>ByteTrack (2022)</h3><p class="small"><b>Movement only</b></p></div>
+        <div class="card" style="border-left-color:var(--c-botsort)"><h3>BoT-SORT (2022)</h3><p class="small">Movement + <b>camera correction</b></p></div>
+      </div>
+      <p class="small muted"><span class="name"><i class="dot bg-baseline"></i><b>No tracker</b></span> is also tested, to see how much a tracker adds. Fair test: same detections, same starting score (0.25).</p>
+    </div>
+  </section>
+
+  <section class="slide" data-part="Methodology">
+    <span class="kicker">Chapter III · Data and evaluation</span>
+    <h2>Test Data and Two Scores</h2>
+    <div class="body roomy">
+      <table>
+        <thead><tr><th class="l">Scenario</th><th class="l">Data</th><th>Videos</th><th>People per frame</th><th class="l">Status</th></tr></thead>
+        <tbody>
+          <tr><td>Crowded place, fixed camera</td><td class="l">MOT20</td><td>3</td><td>56 to 195</td><td class="l"><span class="status">done</span></td></tr>
+          <tr><td>Moving camera</td><td class="l">MOT17</td><td>3</td><td>10 to 20</td><td class="l"><span class="status">done</span></td></tr>
+          <tr><td>Retail shop</td><td class="l">MMPTRACK</td><td>10+</td><td>10 to 30</td><td class="l"><span class="status wait">waiting for data</span></td></tr>
+        </tbody>
+      </table>
+      <div class="cols c2">
+        <div class="card"><h3>1. Is each person followed correctly?</h3><p class="small"><b>HOTA</b>: 0 to 1, higher is better</p></div>
+        <div class="card y"><h3>2. Is the heatmap close to the correct one?</h3><p class="small"><b>SSIM</b>: 0 to 1, higher is more similar</p></div>
+      </div>
+      <p class="small muted">Correct answer = the hand-made labels in the dataset. Heatmaps are tested only with the fixed camera.</p>
+    </div>
+  </section>
+
+  <section class="slide" data-part="Methodology">
+    <span class="kicker">Chapter IV · Implementation</span>
+    <h2>Changes From the Proposal</h2>
+    <div class="body roomy airy">
+      <table>
+        <thead><tr><th class="l" style="width:30%">In the proposal</th><th class="l" style="width:32%">What I did</th><th class="l">Reason</th></tr></thead>
+        <tbody>
+          <tr><td>DeepSORT from Ultralytics</td><td class="l">DeepSORT from its authors</td><td class="l">Ultralytics has no DeepSORT</td></tr>
+          <tr><td>Thresholds 0.5 / 0.1 / 0.6</td><td class="l">0.25 / 0.1 / 0.25</td><td class="l">Same starting score as the detector</td></tr>
+          <tr><td>Count error from IDs</td><td class="l">From people per frame</td><td class="l">"No tracker" has no IDs</td></tr>
+          <tr><td>RTX 3050</td><td class="l">GTX 1650 SUPER</td><td class="l">The PC I used</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide" data-part="Results and discussion">
+    <span class="kicker">Chapter V · Live demo</span>
+    <h2>Live Demo: The Code Running, Then Tracking</h2>
+    <div class="body">
+      <div class="media">
+        <a class="demo" href="https://raghdac.github.io/tracker-heatmap/results/#live" target="_blank" rel="noopener"><img src="../video/workspace_MOT20-02.jpg" alt="The demo page: the code running"><span class="go">Open the demo page ↗</span><span class="where">raghdac.github.io/tracker-heatmap/results</span></a>
+        <ul>
+          <li>First: the <b>code running</b> on my PC</li>
+          <li>Then: three trackers run side by side</li>
+          <li>One <b>colour</b> = one person</li>
+          <li>Colour change = <b>ID lost</b></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-part="Results and discussion">
+    <span class="kicker">Chapter V · Tracking results</span>
+    <h2>BoT-SORT Leads, but Most People Are Missed</h2>
+    <div class="body roomy">
+      <div class="cols c2" style="gap:56px">
+        <div class="stack"><h3>Tracking score (HOTA), crowded place</h3><div class="bars" id="b-crowded"></div></div>
+        <div class="stack"><h3>Tracking score (HOTA), moving camera</h3><div class="bars" id="b-moving"></div></div>
+      </div>
+      <div class="bigs">
+        <div class="big"><b>19–22%</b><span>of people found, crowded place</span></div>
+        <div class="big"><b>42–45%</b><span>of people found, moving camera</span></div>
+        <div class="big"><b>86–96%</b><span>of the drawn boxes are correct</span></div>
+      </div>
+      <p class="takeaway">The boxes are right, but <em>most people get no box at all</em>.</p>
+    </div>
+  </section>
+
+  <section class="slide" data-part="Results and discussion">
+    <span class="kicker">Chapter V · Live demo</span>
+    <h2>Live Demo: Heatmaps</h2>
+    <div class="body">
+      <div class="media">
+        <a class="demo" href="https://raghdac.github.io/tracker-heatmap/results/#heatmaps" target="_blank" rel="noopener"><img src="../video/workspace_heatmap_MOT20-02.jpg" alt="The demo page: heatmaps"><span class="go">Open the demo page ↗</span><span class="where">raghdac.github.io/tracker-heatmap/results</span></a>
+        <ul>
+          <li>The three heatmaps look almost the same</li>
+          <li>All miss the far crowd</li>
+          <li>Switch the image size to <b>1280 px</b></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-part="Results and discussion">
+    <span class="kicker">Chapter V · Heatmap results</span>
+    <h2>A Tracker Improves the Heatmap Only a Little</h2>
+    <div class="body">
+      <div class="cols c-wide">
+        <div class="stack">
+          <h3>Heatmap score (SSIM), crowded place</h3>
+          <div class="bars" id="b-heat"></div>
+          <ul class="small">
+            <li>A heatmap needs <b>where people are</b>, not who they are</li>
+            <li>A tracker mostly decides <b>who is who</b></li>
+          </ul>
+        </div>
+        <figure><img src="../figures/f_hota_ssim.png" alt="HOTA against SSIM for every video and tracker"><figcaption>Videos with better tracking also give better heatmaps</figcaption></figure>
+      </div>
+      <p class="takeaway" id="heat-take"></p>
+    </div>
+  </section>
+
+  <section class="slide" data-part="Results and discussion">
+    <span class="kicker">Chapter V · Statistics and settings</span>
+    <h2>The Ranking Is Not Yet Certain</h2>
+    <div class="body roomy">
+      <div class="cols c-wide">
+        <img class="fig" src="../figures/f_presets.png" alt="HOTA of the three trackers under three threshold settings">
+        <div class="stack">
+          <div class="card"><h3>It changes with the settings</h3><p class="small">With the proposal settings (Table 3.6), DeepSORT is first. In the crowd, 81% of detections score below 0.6, so ByteTrack and BoT-SORT cannot start tracks from them.</p></div>
+          <div class="card y"><h3>Three videos are too few</h3><p class="small">With 3 videos, a pairwise test cannot go below p = <b>0.25</b>. Needed: <b>0.05</b>.</p></div>
+        </div>
+      </div>
+      <p class="takeaway">BoT-SORT scores highest, but <em>this is not yet statistically confirmed</em>.</p>
+    </div>
+  </section>
+
+  <section class="slide" data-part="Results and discussion">
+    <span class="kicker">Chapter V · Effect of the image size</span>
+    <h2>The Detector Matters Most</h2>
+    <div class="body">
+      <div class="cols c3">
+        <figure><img src="../heatmaps/MOT20-05_640_gt.jpg" alt="Correct heatmap of MOT20-05"><figcaption><i class="dot bg-baseline"></i>Correct heatmap</figcaption></figure>
+        <figure><img src="../heatmaps/MOT20-05_640_botsort.jpg" alt="BoT-SORT heatmap at 640 pixels"><figcaption><i class="dot bg-botsort"></i>Small image (640 px)</figcaption></figure>
+        <figure><img src="../heatmaps/MOT20-05_1280_botsort.jpg" alt="BoT-SORT heatmap at 1280 pixels"><figcaption><i class="dot bg-botsort"></i>Big image (1280 px)</figcaption></figure>
+      </div>
+      <div id="tb-imgsz"></div>
+    </div>
+  </section>
+
+  <section class="slide" data-part="Results and discussion">
+    <span class="kicker">Chapters V and VI · Speed and practical use</span>
+    <h2>Speed, and What This Means for a Shop</h2>
+    <div class="body roomy">
+      <div class="stack"><h3>Frames per second, crowded place</h3><div class="bars" id="b-fps"></div></div>
+      <div class="cols c3">
+        <div class="card"><h3>1. Improve detection first</h3><p class="small">A bigger image helps the most.</p></div>
+        <div class="card y"><h3>2. Check the settings</h3><p class="small">Paper values may not fit your detector.</p></div>
+        <div class="card"><h3>3. Pick the tracker by need</h3><p class="small">ByteTrack for speed. BoT-SORT if the camera moves.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-part="Summary">
+    <span class="kicker">Chapter VI · Discussion</span>
+    <h2>Findings So Far, Limits and Next Steps</h2>
+    <div class="body roomy">
+      <div class="cols c-wide">
+        <ol>
+          <li><b>BoT-SORT tracks best</b>, but only by a little.</li>
+          <li><b>Detection is the main problem.</b> In the crowd, only about 1 in 5 people is found.</li>
+          <li><b>The tracker changes the heatmap only a little.</b> A bigger image helps about ten times more.</li>
+        </ol>
+        <div class="stack">
+          <div class="card"><h3>Limits</h3>
+            <ul class="small"><li>Three videos per scenario</li><li>No shop video yet</li><li>One detector, camera view only</li></ul></div>
+          <div class="card y"><h3>Next steps</h3>
+            <ul class="small"><li>Run the shop test (10+ videos)</li><li>Repeat the statistical test</li><li>Try a better detector</li></ul></div>
+        </div>
+      </div>
+      <p class="small muted">These findings are preliminary. The final conclusions come after the shop test.</p>
+    </div>
+  </section>
+
+  <section class="slide title-slide" data-part="">
+    <img class="art" src="assets/title-art.png" alt="Universitas Gadjah Mada">
+    <div class="strip"></div>
+    <div class="text">
+      <h1>Thank You</h1>
+      <div class="bar"></div>
+      <div class="who"><strong>Questions and Discussion</strong></div>
+      <div class="qr">
+        <div id="qr"></div>
+        <div class="who">
+          <span>Results and videos online:</span>
+          <a class="link" href="https://raghdac.github.io/tracker-heatmap/">raghdac.github.io/tracker-heatmap</a>
+        </div>
+      </div>
+    </div>
+    <span class="site">ugm.ac.id</span>
+  </section>
+
+  <section class="slide" data-part="Backup">
+    <span class="kicker">Backup</span>
+    <h2>List of Test Videos</h2>
+    <div class="body"><div id="tb-seq"></div></div>
+  </section>
+
+  <section class="slide" data-part="Backup">
+    <span class="kicker">Backup · Tracking details</span>
+    <h2>All Tracking Scores</h2>
+    <div class="body"><div id="tb-track-all"></div>
+      <p class="small muted">DetA: how well people are found. AssA: how well IDs are kept. Higher is better, except for the three counts on the right.</p></div>
+  </section>
+
+  <section class="slide" data-part="Backup">
+    <span class="kicker">Backup · Heatmap details</span>
+    <h2>All Heatmap Scores</h2>
+    <div class="body"><div id="tb-heat-all"></div>
+      <p class="small muted">Averages weighted by the number of frames. SSIM: higher is better. KL, JS and count error: lower is better.</p></div>
+  </section>
+
+  <section class="slide" data-part="Backup">
+    <span class="kicker">Backup · If the demo page does not open</span>
+    <h2>The Code Running (Recording)</h2>
+    <div class="body">
+      <div class="media">
+        <video controls muted loop playsinline preload="metadata" poster="../video/workspace_MOT20-02.jpg" src="../video/workspace_MOT20-02.mp4"></video>
+        <ul><li>Left: the code in the editor</li><li>Right: the terminal and the live result</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-part="Backup">
+    <span class="kicker">Backup · If the demo page does not open</span>
+    <h2>Same Video, Three Trackers</h2>
+    <div class="body">
+      <div class="media">
+        <video controls muted loop playsinline preload="metadata" poster="../video/workspace_tracking_MOT17-11.jpg" src="../video/workspace_tracking_MOT17-11.mp4"></video>
+        <ul><li>One <b>colour</b> = one person</li><li>Colour change = <b>ID lost</b></li><li>Far people are missed by all</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-part="Backup">
+    <span class="kicker">Backup · If the demo page does not open</span>
+    <h2>From Tracks to Heatmaps</h2>
+    <div class="body">
+      <div class="media">
+        <video controls muted loop playsinline preload="metadata" poster="../video/heatmap_MOT20-02_640.jpg" src="../video/heatmap_MOT20-02_640.mp4"></video>
+        <ul><li>The three heatmaps look almost the same</li><li>All miss the far crowd</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-part="Backup">
+    <span class="kicker">Backup · Demo with the big image</span>
+    <h2>Heatmaps With the Big Image (1280 px)</h2>
+    <div class="body">
+      <div class="media">
+        <video controls muted loop playsinline preload="metadata" poster="../video/heatmap_MOT20-02_1280.jpg" src="../video/heatmap_MOT20-02_1280.mp4"></video>
+        <ul><li>Now the crowd far away appears in every heatmap</li></ul>
+      </div>
+    </div>
+  </section>
+
+</div>
+<div id="nav"><button type="button" id="prev" aria-label="Previous slide">←</button><button type="button" id="next" aria-label="Next slide">→</button></div>
+
+<script src="../data.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+(function () {
+  const D = window.SITE_DATA;
+  const $ = (id) => document.getElementById(id);
+  const NAME = { baseline: 'No tracker', deepsort: 'DeepSORT', bytetrack: 'ByteTrack', botsort: 'BoT-SORT' };
+  const TRACKERS = ['deepsort', 'bytetrack', 'botsort'], CONFIGS = ['baseline'].concat(TRACKERS);
+  const f3 = (v) => v.toFixed(3), f1 = (v) => v.toFixed(1), int = (v) => Math.round(v).toLocaleString('en-US');
+  const label = (k) => '<span class="name"><i class="dot bg-' + k + '"></i>' + NAME[k] + '</span>';
+
+  function bars(id, keys, value, max, fmt) {
+    $(id).innerHTML = keys.map((k) => '<div class="bar-row"><span class="bar-label"><i class="dot bg-' + k + '"></i>' + NAME[k] + '</span>' +
+      '<span class="bar-track"><span class="bar bg-' + k + '" style="width:' + (value(k) / max * 100).toFixed(2) + '%"></span></span>' +
+      '<span class="bar-value">' + fmt(value(k)) + '</span></div>').join('');
+  }
+  function table(id, header, rows) {
+    $(id).innerHTML = '<table><thead><tr>' + header.map((h) => '<th>' + h + '</th>').join('') + '</tr></thead><tbody>' +
+      rows.map((r) => '<tr>' + r.map((c) => '<td>' + c + '</td>').join('') + '</tr>').join('') + '</tbody></table>';
+  }
+
+  /* the main slide shows HOTA as bars for both scenarios; every other tracking score is on a backup slide */
+  ['crowded', 'moving'].forEach((s) => bars('b-' + s, TRACKERS, (k) => D.tracking['640'][s][k].HOTA, 0.4, f3));
+  const SCENE = { crowded: 'Crowded place', moving: 'Moving camera' };
+  table('tb-track-all', ['Scenario', 'Tracker', 'HOTA', 'DetA', 'AssA', 'MOTA', 'IDF1', 'ID switches', 'Missed people', 'Wrong boxes'],
+    ['crowded', 'moving'].flatMap((s) => TRACKERS.map((k, i) => {
+      const r = D.tracking['640'][s][k];
+      return [i ? '' : SCENE[s], label(k), f3(r.HOTA), f3(r.DetA), f3(r.AssA), f3(r.MOTA), f3(r.IDF1), int(r.IDSW), int(r.FN), int(r.FP)];
+    })));
+  const tc = D.tracking['640'].crowded;
+
+  const h = D.heat['640'];
+  bars('b-heat', CONFIGS, (k) => h[k].SSIM, 1, f3);
+  const bestHeat = Math.max.apply(null, TRACKERS.map((k) => h[k].SSIM));
+  $('heat-take').innerHTML = 'The best tracker adds only <em>' + f3(bestHeat - h.baseline.SSIM) + '</em> to the score.';
+  table('tb-heat-all', ['Setup', 'SSIM 640', 'KL 640', 'JS 640', 'Count 640 (%)', 'SSIM 1280', 'KL 1280', 'JS 1280', 'Count 1280 (%)'],
+    CONFIGS.map((k) => [label(k)].concat(['640', '1280'].flatMap((r) => [f3(D.heat[r][k].SSIM), f3(D.heat[r][k].KL), f3(D.heat[r][k].JS), f1(D.heat[r][k].count_MAPE)]))));
+
+  const t12 = D.tracking['1280'].crowded, pct = (v) => Math.round(v * 100) + '%';
+  table('tb-imgsz', ['BoT-SORT', 'People found', 'Tracking (HOTA)', 'Heatmap (SSIM)', 'Count error'], [
+    ['Small image (640 px)', pct(tc.botsort.Recall), f3(tc.botsort.HOTA), f3(D.heat['640'].botsort.SSIM), f1(D.heat['640'].botsort.count_MAPE) + '%'],
+    ['Big image (1280 px)', pct(t12.botsort.Recall), f3(t12.botsort.HOTA), f3(D.heat['1280'].botsort.SSIM), f1(D.heat['1280'].botsort.count_MAPE) + '%'],
+  ]);
+
+  bars('b-fps', CONFIGS, (k) => D.runtime.crowded[k], 80, f1);
+  table('tb-seq', ['Scenario', 'Video', 'Frames', 'Resolution', 'FPS', 'People (IDs)', 'People per frame (average / max)', 'Occluded (%)'], D.sequences);
+
+  if (window.qrcode) {
+    const qr = window.qrcode(0, 'M');
+    qr.addData('https://raghdac.github.io/tracker-heatmap/'); qr.make();
+    $('qr').innerHTML = qr.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
+  }
+
+  /* template chrome: logo, yellow rule and footer bar on every content slide */
+  const slides = Array.from(document.querySelectorAll('.slide')), stage = $('stage');
+  slides.forEach((s, i) => {
+    if (s.classList.contains('title-slide')) return;
+    const logo = document.createElement('img'); logo.className = 'logo'; logo.src = 'assets/ugm-logo.png'; logo.alt = 'Universitas Gadjah Mada';
+    s.appendChild(logo);
+    const rule = document.createElement('div'); rule.className = 'yrule';
+    s.querySelector('h2').after(rule);
+    const foot = document.createElement('div'); foot.className = 'foot';
+    foot.innerHTML = '<span>LOCALLY ROOTED, GLOBALLY RESPECTED</span><span>' + (s.dataset.part || '').toUpperCase() + '</span><b>' + String(i + 1).padStart(2, '0') + '</b>';
+    s.appendChild(foot);
+  });
+
+  let current = 0;
+  function show(i, fromHash) {
+    current = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, k) => {
+      s.classList.toggle('active', k === current);
+      if (k !== current) s.querySelectorAll('video').forEach((v) => v.pause());
+    });
+    if (!fromHash) history.replaceState(null, '', '#s' + (current + 1));
+  }
+  function fit() {
+    const k = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+    stage.style.transform = 'translate(-50%, -50%) scale(' + k + ')';
+  }
+  const fromHash = () => { const m = /^#s(\d+)$/.exec(location.hash); return m ? parseInt(m[1], 10) - 1 : 0; };
+  window.addEventListener('resize', fit);
+  window.addEventListener('hashchange', () => show(fromHash(), true));
+  document.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'VIDEO' && (e.key === ' ' || e.key === 'ArrowLeft' || e.key === 'ArrowRight')) return;
+    if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); show(current + 1); }
+    else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); show(current - 1); }
+    else if (e.key === 'Home') show(0);
+    else if (e.key === 'End') show(slides.length - 1);
+    else if (e.key === 'f' || e.key === 'F') { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(() => {}); }
+  });
+  $('prev').addEventListener('click', () => show(current - 1));
+  $('next').addEventListener('click', () => show(current + 1));
+  let touchX = null;
+  document.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+  document.addEventListener('touchend', (e) => {
+    if (touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX; touchX = null;
+    if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
+  });
+  fit(); show(fromHash(), true);
+})();
+</script>
+</body>
+</html>
