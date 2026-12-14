@@ -43,14 +43,29 @@
   .choice span { color: var(--ink-2); font-size: 0.95rem; }
   .choice a.alt { color: var(--accent); font-size: 0.95rem; margin-top: 4px; }
   h1 { max-width: 30ch; }
-  .steps { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 0; font-size: 0.9rem; }
-  .steps li { display: flex; align-items: center; gap: 8px; color: var(--ink-2); }
-  .steps li + li::before { content: ""; width: 28px; height: 2px; background: var(--rule); margin: 0 10px; }
-  @media (max-width: 700px) { .steps { flex-direction: column; } .steps li + li::before { display: none; } }
-  .steps i { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--accent); flex: none; }
-  .steps .done { color: var(--ink); } .steps .done i { background: var(--accent); }
-  .steps .next { color: var(--ink); font-weight: 600; } .steps .next i { background: var(--yellow); }
-  .steps small { font-family: var(--mono); font-size: 0.78rem; color: var(--ink-2); font-weight: 400; }
+  /* timeline: three stops on one line; the filled part of the line shows how far the thesis is */
+  .timeline { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); position: relative; }
+  .timeline::before, .timeline::after { content: ""; position: absolute; top: 9px; left: calc(100% / 6); height: 3px; border-radius: 2px; }
+  .timeline::before { right: calc(100% / 6); background: var(--rule); }
+  .timeline::after { width: calc(100% / 3); background: var(--accent); }
+  .timeline li { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; padding: 0 6px; }
+  .timeline .dot { width: 21px; height: 21px; border-radius: 50%; background: var(--bg); border: 3px solid var(--rule); margin-bottom: 8px; box-sizing: border-box;
+                   display: grid; place-items: center; color: #fff; font-size: 11px; font-weight: 700; }
+  .timeline .done .dot { background: var(--accent); border-color: var(--accent); }
+  .timeline .next .dot { background: var(--yellow); border-color: var(--accent); box-shadow: 0 0 0 5px rgba(255, 210, 0, 0.25); }
+  .timeline b { font-weight: 600; font-size: 0.95rem; }
+  .timeline .when { font-family: var(--mono); font-size: 0.78rem; color: var(--ink-2); }
+  .timeline .tag { font-size: 0.72rem; font-weight: 600; padding: 1px 8px; border-radius: 999px; margin-top: 4px; }
+  .timeline .done .tag { background: #e3eef5; color: var(--accent); }
+  .timeline .next .tag { background: #fff3c2; color: #6b5200; }
+  .timeline li:not(.done):not(.next) b { color: var(--ink-2); }
+  .who { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .links a { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px 12px; border: 1px solid var(--rule); border-radius: 6px;
+             background: var(--surface); color: var(--accent); font-size: 0.88rem; font-weight: 500; text-decoration: none; }
+  .links a:hover { border-color: var(--accent); }
+  .links a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .links svg { width: 16px; height: 16px; }
 </style>
 </head>
 <body>
@@ -58,12 +73,18 @@
   <header>
     <span class="eyebrow">Undergraduate thesis</span>
     <h1>A Comparative Analysis of YOLO and DeepSORT-based Tracking Combinations for Customer Movement Heatmap in Retail Environments</h1>
-    <ol class="steps" aria-label="Thesis timeline">
-      <li class="done"><i></i>Proposal seminar <small>26 Jul 2026 · done</small></li>
-      <li class="next"><i></i>Results seminar <small>Jan 2027 · next</small></li>
-      <li><i></i>Final defence <small>Jan 2027</small></li>
+    <div class="who">
+      <p class="muted">R. Raghda Hassa Parardhya Cornika · Electronics and Instrumentation, Universitas Gadjah Mada</p>
+      <div class="links">
+        <a href="https://www.linkedin.com/in/raghdaparardhya/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>LinkedIn</a>
+        <a href="https://docs.google.com/document/d/1IvyLvLo5Egv07O8A6Wooa2_zyadWJTp6cNQXFW2PHks/view?usp=sharing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5M9 13h6M9 17h6"/></svg>CV</a>
+      </div>
+    </div>
+    <ol class="timeline" aria-label="Thesis timeline">
+      <li class="done"><span class="dot">✓</span><b>Proposal seminar</b><span class="when">26 Jul 2026</span><span class="tag">Done</span></li>
+      <li class="next"><span class="dot"></span><b>Results seminar</b><span class="when">Jan 2027</span><span class="tag">Next</span></li>
+      <li><span class="dot"></span><b>Final defence</b><span class="when">Jan 2027</span></li>
     </ol>
-    <p class="muted">R. Raghda Hassa Parardhya Cornika · Electronics and Instrumentation, Universitas Gadjah Mada</p>
   </header>
 
   <main class="choices">
