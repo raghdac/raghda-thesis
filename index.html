@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="https://raghdac.github.io/raghda-thesis/icon-512.png">
 <title>Skripsi Raghda</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
   /* Start page of the short link: one question and three choices (slides, demo and results, private slide notes).
      Published as index.html; the results page is in results/ and the slides are in slides/.
@@ -122,15 +122,20 @@
   .timeline .next .tag { background: #fff3c2; color: #6b5200; }
   .timeline li:not(.done):not(.next) b { color: var(--ink-2); }
   /* clock: today's date and time to the millisecond, in capitals, Jakarta time */
-  .clock { text-align: center; font-family: var(--mono); text-transform: uppercase; color: var(--accent); padding-bottom: 6px; border-bottom: 1px solid var(--rule); margin-bottom: 6px; }
-  .clock .date { font-size: clamp(0.95rem, 2.6vw, 1.15rem); letter-spacing: 0.14em; font-weight: 500; }
-  .clock .time { font-size: clamp(2.2rem, 9vw, 3.6rem); font-weight: 500; line-height: 1.1; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; }
+  .clock { --poster: "Bebas Neue", Impact, "Arial Narrow", sans-serif; text-align: center; font-family: var(--poster); text-transform: uppercase; color: var(--accent);
+           padding-bottom: 14px; border-bottom: 1px solid var(--rule); margin-bottom: 6px; line-height: 1; }
+  /* every digit gets the same width, so the milliseconds do not make the line jump */
+  .clock i { font-style: normal; display: inline-block; width: 0.47em; text-align: center; }
+  .clock .date { font-size: clamp(1.4rem, 4.4vw, 2.1rem); letter-spacing: 0.12em; }
+  .clock .time { font-size: clamp(4.2rem, 17vw, 8.4rem); letter-spacing: 0.01em; margin: 2px 0 0; }
   .clock .time .ms { color: #a3201a; }
-  .clock .left { margin-top: 12px; display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 4px 12px; color: #a3201a; }
-  .clock .left .n { font-size: clamp(1.1rem, 3.6vw, 1.5rem); font-weight: 500; font-variant-numeric: tabular-nums; letter-spacing: 0.04em; }
-  .clock .left .l { font-size: 0.72rem; letter-spacing: 0.22em; }
-  .clock .warn { margin-top: 4px; font-size: 0.68rem; letter-spacing: 0.32em; color: var(--ink-2); animation: breathe 4s ease-in-out infinite; }
-  @keyframes breathe { 50% { opacity: 0.35; } }
+  .clock .tz { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.3em; color: var(--ink-2); margin-top: 4px; }
+  .clock .left { margin-top: 16px; display: flex; flex-direction: column; align-items: center; gap: 2px; color: #a3201a; }
+  .clock .left .n { font-size: clamp(2.2rem, 8vw, 3.6rem); letter-spacing: 0.02em; }
+  .clock .left .n small { font-size: 0.5em; letter-spacing: 0.12em; margin: 0 0.25em 0 0.08em; }
+  .clock .left .l { font-size: clamp(0.95rem, 2.8vw, 1.25rem); letter-spacing: 0.2em; }
+  .clock .warn { margin-top: 10px; font-size: clamp(0.85rem, 2.4vw, 1rem); letter-spacing: 0.42em; color: var(--ink-2); animation: breathe 4s ease-in-out infinite; }
+  @keyframes breathe { 50% { opacity: 0.3; } }
   @media (prefers-reduced-motion: reduce) { .clock .warn { animation: none; } }
   .clock .tz { font-size: 0.75rem; letter-spacing: 0.2em; color: var(--ink-2); }
   /* name links with a hover preview card */
@@ -233,6 +238,7 @@
   const d = document.getElementById('cdate'), t = document.getElementById('ctime'), left = document.getElementById('cleft'), leftl = document.getElementById('cleftl');
   const due = Date.parse('2027-01-01T00:00:00+07:00');  // results seminar and final defence are planned for January 2027
   const pad = (n, k = 2) => String(n).padStart(k, '0');
+  const digits = (str) => str.replace(/\d/g, (c) => `<i>${c}</i>`);
   const fd = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jakarta', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   const ft = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' });
   let last = '';
@@ -240,11 +246,11 @@
     const now = new Date();
     const day = fd.format(now).toUpperCase();
     if (day !== last) { d.textContent = day; last = day; }
-    t.innerHTML = ft.format(now) + '<span class="ms">.' + pad(now.getMilliseconds(), 3) + '</span>';
+    t.innerHTML = digits(ft.format(now)) + '<span class="ms">.' + digits(pad(now.getMilliseconds(), 3)) + '</span>';
     const ms = due - now.getTime();
     if (ms > 0) {
       const dd = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60, sec = Math.floor(ms / 1e3) % 60;
-      left.textContent = `${dd} days ${pad(h)}:${pad(m)}:${pad(sec)}.${pad(ms % 1000, 3)}`;
+      left.innerHTML = `${digits(String(dd))}<small>days</small>${digits(`${pad(h)}:${pad(m)}:${pad(sec)}.${pad(ms % 1000, 3)}`)}`;
     } else { left.textContent = "It is January."; leftl.textContent = "results seminar · final defence · now"; }
     requestAnimationFrame(tick);
   };
