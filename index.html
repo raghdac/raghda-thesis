@@ -52,6 +52,13 @@
   .choice a.main:hover { text-decoration: underline; }
   .choice a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .choice span { color: var(--ink-2); font-size: 0.95rem; }
+  .choice .ttl { margin: 0; font-size: 1.3rem; font-weight: 600; color: var(--accent); }
+  .mini { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .mini a { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid var(--rule); border-radius: 6px; background: var(--bg);
+            color: var(--accent); font-size: 0.85rem; font-weight: 500; text-decoration: none; transition: border-color .15s, background .15s; }
+  .mini a::before { content: "PDF"; font-family: var(--mono); font-size: 0.65rem; font-weight: 500; color: #fff; background: #c0392b; border-radius: 3px; padding: 1px 4px; }
+  .mini a:hover { border-color: var(--accent); background: var(--surface); }
+  .mini a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .choice a.alt { color: var(--accent); font-size: 0.95rem; margin-top: 4px; }
   h1 { max-width: 30ch; }
   /* timeline: three stops on one line; the filled part of the line shows how far the thesis is */
@@ -131,7 +138,11 @@
       <a class="main" href="https://claude.ai/artifact/4HqkFxnURVg9HYfR1ioJXQ">Penjelasan slide</a>
     </div>
     <div class="choice">
-      <a class="main" href="https://claude.ai/artifact/9we5hJoo1Yu2gjBQ1nkFHN">Naskah skripsi</a>
+      <h2 class="ttl">Naskah skripsi</h2>
+      <div class="mini">
+        <a href="https://drive.google.com/file/d/1ZeOHqoXmHtFKJa_ThW4mdrPaKKvGmyzs/view">Draf semhas · 14 Des 2026</a>
+        <a href="https://drive.google.com/file/d/14pCd74p0Yjm-w9EiGfa6x87RunYkAZY3/view">Sempro · 26 Jul 2026</a>
+      </div>
     </div>
   </main>
 </div>
