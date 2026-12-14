@@ -69,6 +69,10 @@
   .peek.txt { width: 150px; font-size: 0.75rem; line-height: 1.35; color: var(--ink-2); background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; padding: 8px 10px; }
   .mini a { transition: border-color .15s, background .15s, transform .15s; }
   .mini a:hover { transform: translateY(-1px); box-shadow: 0 3px 8px rgba(0, 68, 106, 0.12); }
+  .prog { display: flex; align-items: center; gap: 10px; margin-top: 2px; }
+  .pbar { flex: 1; max-width: 180px; height: 8px; border-radius: 4px; background: var(--rule); display: flex; overflow: hidden; }
+  .pbar i { display: block; height: 100%; }
+  .pnum { font-family: var(--mono); font-size: 0.78rem; color: var(--ink-2); }
   .mini a.en::before { background: var(--accent); }
   .mini a { min-height: 34px; box-sizing: border-box; }
   @media (hover: none), (max-width: 560px) { .peek { display: none; } }
@@ -156,6 +160,10 @@
     </div>
     <div class="choice">
       <h2 class="ttl">Naskah skripsi</h2>
+      <div class="prog" title="1 selesai, 7 sudah ditulis tapi perlu revisi, 2 belum ditulis">
+        <span class="pbar"><i style="width:10%;background:#1d7a4a"></i><i style="width:70%;background:#e0a100"></i></span>
+        <span class="pnum">8/10 bagian ditulis</span>
+      </div>
       <div class="mini">
         <a data-tag="PDF" href="https://drive.google.com/file/d/1ZeOHqoXmHtFKJa_ThW4mdrPaKKvGmyzs/view">Draf semhas · 14 Des 2026</a>
         <a data-tag="PDF" href="https://drive.google.com/file/d/14pCd74p0Yjm-w9EiGfa6x87RunYkAZY3/view">Sempro · 26 Jul 2026</a>
