@@ -51,14 +51,27 @@
   .choice a.main::after { content: " \2192"; }
   .choice a.main:hover { text-decoration: underline; }
   .choice a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .choice span { color: var(--ink-2); font-size: 0.95rem; }
+  .choice > span:not(.peek) { color: var(--ink-2); font-size: 0.95rem; }
   .choice .ttl { margin: 0; font-size: 1.3rem; font-weight: 600; color: var(--accent); }
   .mini { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
   .mini a { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid var(--rule); border-radius: 6px; background: var(--bg);
             color: var(--accent); font-size: 0.85rem; font-weight: 500; text-decoration: none; transition: border-color .15s, background .15s; }
-  .mini a::before { content: "PDF"; font-family: var(--mono); font-size: 0.65rem; font-weight: 500; color: #fff; background: #c0392b; border-radius: 3px; padding: 1px 4px; }
+  .mini a::before { content: attr(data-tag); font-family: var(--mono); font-size: 0.65rem; font-weight: 500; color: #fff; background: #c0392b; border-radius: 3px; padding: 1px 4px; }
   .mini a:hover { border-color: var(--accent); background: var(--surface); }
   .mini a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  /* card hover: the card lifts and a small preview slides in on the right */
+  .choice { position: relative; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+  .choice:hover, .choice:focus-within { transform: translateY(-3px); box-shadow: 0 10px 26px rgba(0, 68, 106, 0.12); }
+  .peek { position: absolute; right: 18px; top: 50%; display: flex; gap: 8px; opacity: 0; transform: translate(10px, -50%); transition: opacity .22s ease, transform .22s ease; pointer-events: none; }
+  .choice:hover .peek, .choice:focus-within .peek { opacity: 1; transform: translate(0, -50%); }
+  .peek img { height: 84px; width: auto; border-radius: 5px; border: 1px solid var(--rule); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12); background: #fff; }
+  .peek.doc img { height: 92px; }
+  .peek.txt { width: 150px; font-size: 0.75rem; line-height: 1.35; color: var(--ink-2); background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; padding: 8px 10px; }
+  .mini a { transition: border-color .15s, background .15s, transform .15s; }
+  .mini a:hover { transform: translateY(-1px); box-shadow: 0 3px 8px rgba(0, 68, 106, 0.12); }
+  .mini a.en::before { background: var(--accent); }
+  .mini a { min-height: 34px; box-sizing: border-box; }
+  @media (hover: none), (max-width: 560px) { .peek { display: none; } }
   .choice a.alt { color: var(--accent); font-size: 0.95rem; margin-top: 4px; }
   h1 { max-width: 30ch; }
   /* timeline: three stops on one line; the filled part of the line shows how far the thesis is */
@@ -128,21 +141,26 @@
   <main class="choices">
     <div class="choice">
       <a class="main" href="slides/">Slide</a>
-      <a class="alt" href="slides/slides.pdf" download="Seminar Hasil Presentation - Raghda Hassa Parardhya Cornika.pdf">Unduh PDF</a>
+      <div class="mini"><a data-tag="PDF" href="slides/slides.pdf" download="Seminar Hasil Presentation - Raghda Hassa Parardhya Cornika.pdf">Unduh slide</a></div>
+      <span class="peek" aria-hidden="true"><img src="prev/slide.jpg" alt=""></span>
     </div>
     <div class="choice">
       <a class="main" href="results/?lang=id">Demo dan hasil</a>
-      <a class="alt" href="results/?lang=en">English version</a>
+      <div class="mini"><a data-tag="EN" class="en" href="results/?lang=en">English version</a></div>
+      <span class="peek" aria-hidden="true"><img src="video/workspace_MOT20-02.jpg" alt=""></span>
     </div>
     <div class="choice">
       <a class="main" href="https://claude.ai/artifact/4HqkFxnURVg9HYfR1ioJXQ">Penjelasan slide</a>
+      <div class="mini"><a data-tag="ID" class="en" href="https://claude.ai/artifact/4HqkFxnURVg9HYfR1ioJXQ">Catatan per slide</a></div>
+      <span class="peek" aria-hidden="true"><img src="prev/notes.jpg" alt=""></span>
     </div>
     <div class="choice">
       <h2 class="ttl">Naskah skripsi</h2>
       <div class="mini">
-        <a href="https://drive.google.com/file/d/1ZeOHqoXmHtFKJa_ThW4mdrPaKKvGmyzs/view">Draf semhas · 14 Des 2026</a>
-        <a href="https://drive.google.com/file/d/14pCd74p0Yjm-w9EiGfa6x87RunYkAZY3/view">Sempro · 26 Jul 2026</a>
+        <a data-tag="PDF" href="https://drive.google.com/file/d/1ZeOHqoXmHtFKJa_ThW4mdrPaKKvGmyzs/view">Draf semhas · 14 Des 2026</a>
+        <a data-tag="PDF" href="https://drive.google.com/file/d/14pCd74p0Yjm-w9EiGfa6x87RunYkAZY3/view">Sempro · 26 Jul 2026</a>
       </div>
+      <span class="peek doc" aria-hidden="true"><img src="prev/naskah.jpg" alt=""><img src="prev/sempro.jpg" alt=""></span>
     </div>
   </main>
 </div>
