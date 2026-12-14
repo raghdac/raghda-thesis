@@ -70,29 +70,47 @@
   .timeline .done .tag { background: #e3eef5; color: var(--accent); }
   .timeline .next .tag { background: #fff3c2; color: #6b5200; }
   .timeline li:not(.done):not(.next) b { color: var(--ink-2); }
-  .logo { width: 52px; height: 52px; align-self: flex-start; margin-bottom: 6px; }
-  .who { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
-  .links { display: flex; flex-wrap: wrap; gap: 8px; }
-  .links a { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px 12px; border: 1px solid var(--rule); border-radius: 6px;
-             background: var(--surface); color: var(--accent); font-size: 0.88rem; font-weight: 500; text-decoration: none; }
-  .links a:hover { border-color: var(--accent); }
-  .links a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .links svg { width: 16px; height: 16px; }
+  /* clock: today's date and time to the millisecond, in capitals, Jakarta time */
+  .clock { text-align: center; font-family: var(--mono); text-transform: uppercase; color: var(--accent); padding-bottom: 6px; border-bottom: 1px solid var(--rule); margin-bottom: 6px; }
+  .clock .date { font-size: clamp(0.95rem, 2.6vw, 1.15rem); letter-spacing: 0.14em; font-weight: 500; }
+  .clock .time { font-size: clamp(2.2rem, 9vw, 3.6rem); font-weight: 500; line-height: 1.1; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; }
+  .clock .time .ms { color: #b28f00; }
+  .clock .tz { font-size: 0.75rem; letter-spacing: 0.2em; color: var(--ink-2); }
+  /* name links with a hover preview card */
+  .who { color: var(--ink-2); font-size: 0.9rem; }
+  .pv { position: relative; display: inline-block; }
+  .pv > a { color: var(--accent); font-weight: 600; text-decoration: none; background: linear-gradient(var(--yellow), var(--yellow)) 0 100% / 0 2px no-repeat; transition: background-size .25s ease; }
+  .pv > a:hover, .pv > a:focus-visible { background-size: 100% 2px; outline: none; }
+  .card { position: absolute; left: 50%; top: calc(100% + 10px); z-index: 5; width: 290px; max-width: 80vw; transform: translate(-50%, 6px); opacity: 0; visibility: hidden;
+          transition: opacity .18s ease, transform .18s ease, visibility .18s; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px;
+          box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14); padding: 14px; display: flex; gap: 12px; align-items: center; color: var(--ink); font-size: 0.85rem; line-height: 1.4; pointer-events: none; }
+  .card::before { content: ""; position: absolute; top: -6px; left: 50%; width: 10px; height: 10px; background: var(--surface); border-left: 1px solid var(--rule); border-top: 1px solid var(--rule); transform: translateX(-50%) rotate(45deg); }
+  .pv:hover .card, .pv:focus-within .card { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+  .card .ic { flex: none; width: 44px; height: 52px; border-radius: 6px; display: grid; place-items: center; }
+  .card .li { background: #0a66c2; color: #fff; height: 44px; }
+  .card .li svg { width: 24px; height: 24px; }
+  .card .doc { background: #fff; border: 1px solid var(--rule); padding: 7px 6px; display: flex; flex-direction: column; gap: 4px; place-items: stretch; }
+  .card .doc i { display: block; height: 3px; background: #c9d6df; border-radius: 2px; }
+  .card .doc i:first-child { background: var(--accent); width: 70%; height: 5px; }
+  .card b { display: block; font-size: 0.9rem; }
+  .card small { color: var(--ink-2); font-family: var(--mono); font-size: 0.72rem; }
 </style>
 </head>
 <body>
 <div class="page">
   <header>
-    <img class="logo" src="icon-512.png" alt="R">
+    <div class="clock" aria-label="Tanggal dan jam sekarang">
+      <div class="date" id="cdate">&nbsp;</div>
+      <div class="time" id="ctime">&nbsp;</div>
+      <div class="tz">WIB · Yogyakarta</div>
+    </div>
     <span class="eyebrow">Skripsi S1</span>
     <h1>A Comparative Analysis of YOLO and DeepSORT-based Tracking Combinations for Customer Movement Heatmap in Retail Environments</h1>
-    <div class="who">
-      <p class="muted">R. Raghda Hassa Parardhya Cornika · Elektronika dan Instrumentasi, Universitas Gadjah Mada</p>
-      <div class="links">
-        <a href="https://www.linkedin.com/in/raghdaparardhya/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>LinkedIn</a>
-        <a href="https://docs.google.com/document/d/1IvyLvLo5Egv07O8A6Wooa2_zyadWJTp6cNQXFW2PHks/view?usp=sharing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5M9 13h6M9 17h6"/></svg>CV</a>
-      </div>
-    </div>
+    <p class="who">R.
+      <span class="pv"><a href="https://www.linkedin.com/in/raghdaparardhya/">Raghda</a><span class="card" aria-hidden="true"><span class="ic li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></span><span><b>LinkedIn</b>Profil, pengalaman, dan proyek.<br><small>linkedin.com/in/raghdaparardhya</small></span></span></span>
+      Hassa Parardhya
+      <span class="pv"><a href="https://docs.google.com/document/d/1IvyLvLo5Egv07O8A6Wooa2_zyadWJTp6cNQXFW2PHks/view?usp=sharing">Cornika</a><span class="card" aria-hidden="true"><span class="ic doc"><i></i><i></i><i></i><i></i><i></i><i></i></span><span><b>CV</b>Riwayat pendidikan dan pengalaman.<br><small>Google Docs · hanya lihat</small></span></span></span>
+      · Elektronika dan Instrumentasi, Universitas Gadjah Mada</p>
     <ol class="timeline" aria-label="Tahapan skripsi">
       <li class="done"><span class="dot">✓</span><b>Seminar proposal</b><span class="when">26 Jul 2026</span><span class="tag">Selesai</span></li>
       <li class="next"><span class="dot"></span><b>Seminar hasil</b><span class="when">Jan 2027</span><span class="tag">Berikutnya</span></li>
@@ -103,23 +121,35 @@
   <main class="choices">
     <div class="choice">
       <a class="main" href="slides/">Slide</a>
-      <span>Slide seminar hasil. Geser dengan tombol panah.</span>
       <a class="alt" href="slides/slides.pdf" download="Seminar Hasil Presentation - Raghda Hassa Parardhya Cornika.pdf">Unduh PDF</a>
     </div>
     <div class="choice">
       <a class="main" href="results/?lang=id">Demo dan hasil</a>
-      <span>Rekaman kode saat berjalan, grafik, dan hasil utama.</span>
       <a class="alt" href="results/?lang=en">English version</a>
     </div>
     <div class="choice">
       <a class="main" href="https://claude.ai/artifact/4HqkFxnURVg9HYfR1ioJXQ">Penjelasan slide</a>
-      <span>Isi tiap slide dan apa yang diucapkan. Privat.</span>
     </div>
     <div class="choice">
       <a class="main" href="https://claude.ai/artifact/9we5hJoo1Yu2gjBQ1nkFHN">Naskah skripsi</a>
-      <span>Naskah terbaru dan versi sebelumnya. Privat.</span>
     </div>
   </main>
 </div>
+<script>
+{
+  const d = document.getElementById('cdate'), t = document.getElementById('ctime');
+  const fd = new Intl.DateTimeFormat('id-ID', { timeZone: 'Asia/Jakarta', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  const ft = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' });
+  let last = '';
+  const tick = () => {
+    const now = new Date();
+    const day = fd.format(now).toUpperCase();
+    if (day !== last) { d.textContent = day; last = day; }
+    t.innerHTML = ft.format(now) + '<span class="ms">.' + String(now.getMilliseconds()).padStart(3, '0') + '</span>';
+    requestAnimationFrame(tick);
+  };
+  tick();
+}
+</script>
 </body>
 </html>
