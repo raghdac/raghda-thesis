@@ -230,12 +230,20 @@
 </script>
 <script>
 {
-  const b = document.getElementById('progbtn'), t = document.getElementById('todo');
-  b.addEventListener('click', () => {
-    const open = b.getAttribute('aria-expanded') !== 'true';
-    b.setAttribute('aria-expanded', String(open)); t.hidden = !open;
-    b.closest('.choice').classList.toggle('wide', open);
-  });
+  const b = document.getElementById('progbtn'), t = document.getElementById('todo'), card = b.closest('.choice');
+  let timer = null;
+  const set = (open) => {
+    clearTimeout(timer);
+    b.setAttribute('aria-expanded', String(open)); t.hidden = !open; card.classList.toggle('wide', open);
+  };
+  b.addEventListener('click', () => set(b.getAttribute('aria-expanded') !== 'true'));
+  // the list hides by itself: when the pointer leaves the card, on a click elsewhere, or with Escape
+  if (matchMedia('(hover: hover)').matches) {
+    card.addEventListener('mouseleave', () => { if (!t.hidden) timer = setTimeout(() => set(false), 600); });
+    card.addEventListener('mouseenter', () => clearTimeout(timer));
+  }
+  document.addEventListener('click', (e) => { if (!t.hidden && !card.contains(e.target)) set(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !t.hidden) { set(false); b.focus(); } });
 }
 </script>
 </body>
