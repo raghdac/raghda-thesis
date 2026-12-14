@@ -87,6 +87,16 @@
   .pbar { flex: 1; max-width: 180px; height: 8px; border-radius: 4px; background: var(--rule); display: flex; overflow: hidden; }
   .pbar i { display: block; height: 100%; }
   .pnum { font-family: var(--mono); font-size: 0.78rem; color: var(--ink-2); }
+  .files { display: flex; flex-direction: column; margin-top: 8px; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; }
+  .files a { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; padding: 9px 12px; text-decoration: none; color: var(--accent);
+             background: var(--surface); transition: background .15s; }
+  .files a + a { border-top: 1px solid var(--rule); }
+  .files a:hover { background: var(--bg); }
+  .files a:hover .nm { text-decoration: underline; }
+  .files a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .files .tg { font-family: var(--mono); font-size: 0.65rem; font-weight: 500; color: #fff; background: #c0392b; border-radius: 3px; padding: 2px 5px; }
+  .files .nm { font-size: 0.92rem; font-weight: 500; }
+  .files .mt { font-family: var(--mono); font-size: 0.72rem; color: var(--ink-2); white-space: nowrap; }
   .mini a.en::before { background: var(--accent); }
   .mini a { min-height: 34px; box-sizing: border-box; }
   @media (hover: none), (max-width: 560px) { .peek { display: none; } }
@@ -186,9 +196,9 @@
         <span class="pbar"><i style="width:10%;background:#1d7a4a"></i><i style="width:70%;background:#e0a100"></i></span>
         <span class="pnum">8/10 bagian ditulis</span><span class="chev">▼</span>
       </button>
-      <div class="mini">
-        <a data-tag="PDF" href="naskah/naskah-draf-semhas-2026-12-14.pdf">Draf semhas · 14 Des 2026</a>
-        <a data-tag="PDF" href="naskah/proposal-sempro-2026-07-26.pdf">Sempro · 26 Jul 2026</a>
+      <div class="files">
+        <a href="naskah/naskah-draf-semhas-2026-12-14.pdf"><span class="tg">PDF</span><span class="nm">Draf seminar hasil</span><span class="mt">97 hlm · 14 Des 2026</span></a>
+        <a href="naskah/proposal-sempro-2026-07-26.pdf"><span class="tg">PDF</span><span class="nm">Proposal sempro</span><span class="mt">68 hlm · 26 Jul 2026</span></a>
       </div>
       <div class="todo" id="todo" hidden>
         <section>
