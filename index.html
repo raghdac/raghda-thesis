@@ -112,7 +112,13 @@
   .clock { text-align: center; font-family: var(--mono); text-transform: uppercase; color: var(--accent); padding-bottom: 6px; border-bottom: 1px solid var(--rule); margin-bottom: 6px; }
   .clock .date { font-size: clamp(0.95rem, 2.6vw, 1.15rem); letter-spacing: 0.14em; font-weight: 500; }
   .clock .time { font-size: clamp(2.2rem, 9vw, 3.6rem); font-weight: 500; line-height: 1.1; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; }
-  .clock .time .ms { color: #b28f00; }
+  .clock .time .ms { color: #a3201a; }
+  .clock .left { margin-top: 12px; display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 4px 12px; color: #a3201a; }
+  .clock .left .n { font-size: clamp(1.1rem, 3.6vw, 1.5rem); font-weight: 500; font-variant-numeric: tabular-nums; letter-spacing: 0.04em; }
+  .clock .left .l { font-size: 0.72rem; letter-spacing: 0.22em; }
+  .clock .warn { margin-top: 4px; font-size: 0.68rem; letter-spacing: 0.32em; color: var(--ink-2); animation: breathe 4s ease-in-out infinite; }
+  @keyframes breathe { 50% { opacity: 0.35; } }
+  @media (prefers-reduced-motion: reduce) { .clock .warn { animation: none; } }
   .clock .tz { font-size: 0.75rem; letter-spacing: 0.2em; color: var(--ink-2); }
   /* name links with a hover preview card */
   .who { color: var(--ink-2); font-size: 0.9rem; }
@@ -137,10 +143,12 @@
 <body>
 <div class="page">
   <header>
-    <div class="clock" aria-label="Tanggal dan jam sekarang">
+    <div class="clock" aria-label="Current date and time">
       <div class="date" id="cdate">&nbsp;</div>
       <div class="time" id="ctime">&nbsp;</div>
       <div class="tz">WIB · Yogyakarta</div>
+      <div class="left"><span class="n" id="cleft">&nbsp;</span><span class="l" id="cleftl">until January · results seminar · final defence</span></div>
+      <div class="warn">The clock does not stop for anyone</div>
     </div>
     <span class="eyebrow">Skripsi S1</span>
     <h1>A Comparative Analysis of YOLO and DeepSORT-based Tracking Combinations for Customer Movement Heatmap in Retail Environments</h1>
@@ -208,15 +216,22 @@
 </div>
 <script>
 {
-  const d = document.getElementById('cdate'), t = document.getElementById('ctime');
-  const fd = new Intl.DateTimeFormat('id-ID', { timeZone: 'Asia/Jakarta', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  const d = document.getElementById('cdate'), t = document.getElementById('ctime'), left = document.getElementById('cleft'), leftl = document.getElementById('cleftl');
+  const due = Date.parse('2027-01-01T00:00:00+07:00');  // results seminar and final defence are planned for January 2027
+  const pad = (n, k = 2) => String(n).padStart(k, '0');
+  const fd = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jakarta', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   const ft = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' });
   let last = '';
   const tick = () => {
     const now = new Date();
     const day = fd.format(now).toUpperCase();
     if (day !== last) { d.textContent = day; last = day; }
-    t.innerHTML = ft.format(now) + '<span class="ms">.' + String(now.getMilliseconds()).padStart(3, '0') + '</span>';
+    t.innerHTML = ft.format(now) + '<span class="ms">.' + pad(now.getMilliseconds(), 3) + '</span>';
+    const ms = due - now.getTime();
+    if (ms > 0) {
+      const dd = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60, sec = Math.floor(ms / 1e3) % 60;
+      left.textContent = `${dd} days ${pad(h)}:${pad(m)}:${pad(sec)}.${pad(ms % 1000, 3)}`;
+    } else { left.textContent = "It is January."; leftl.textContent = "results seminar · final defence · now"; }
     requestAnimationFrame(tick);
   };
   tick();
