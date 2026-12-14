@@ -77,13 +77,13 @@
   .prog[aria-expanded="true"] .chev { transform: rotate(180deg); }
   .pbar { width: 160px; flex: none; }
   .choice.wide { grid-column: 1 / -1; }
-  .todo { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 14px; margin-top: 10px; }
-  .todo section { background: var(--bg); border: 1px solid var(--rule); border-radius: 8px; padding: 14px 16px; }
-  .todo h3 { margin: 0 0 8px; font-size: 0.95rem; display: flex; justify-content: space-between; gap: 8px; }
-  .todo h3 small { font-family: var(--mono); font-weight: 400; font-size: 0.72rem; color: var(--ink-2); }
+  .todo { position: absolute; left: -1px; right: -1px; top: calc(100% + 8px); z-index: 6; display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+          background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 16px 20px; box-shadow: 0 14px 34px rgba(0, 0, 0, 0.14); }
+  .todo[hidden] { display: none; }
+  .todo h3 { margin: 0 0 8px; font-size: 0.8rem; font-family: var(--mono); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
   .todo ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
-  .todo li { display: grid; grid-template-columns: 68px 1fr; gap: 8px; font-size: 0.86rem; line-height: 1.4; color: var(--ink); }
-  .todo li b { font-family: var(--mono); font-size: 0.7rem; font-weight: 500; color: var(--accent); background: #e3eef5; border-radius: 4px; padding: 2px 5px; height: fit-content; text-align: center; }
+  .todo li { font-size: 0.88rem; padding-left: 20px; position: relative; }
+  .todo li::before { content: ""; position: absolute; left: 0; top: 0.35em; width: 10px; height: 10px; border: 1.5px solid var(--accent); border-radius: 50%; }
   .pbar { flex: 1; max-width: 180px; height: 8px; border-radius: 4px; background: var(--rule); display: flex; overflow: hidden; }
   .pbar i { display: block; height: 100%; }
   .pnum { font-family: var(--mono); font-size: 0.78rem; color: var(--ink-2); }
@@ -184,28 +184,22 @@
       </div>
       <div class="todo" id="todo" hidden>
         <section>
-          <h3>Sebelum seminar hasil <small>Jan 2027</small></h3>
+          <h3>Seminar hasil</h3>
           <ul>
-            <li><b>Judul</b>Ganti "Undergraduate Thesis Proposal" menjadi naskah skripsi.</li>
-            <li><b>Abstrak</b>Tulis ulang dari hasil. Isinya masih rencana proposal.</li>
-            <li><b>Bab 1</b>Sesuaikan batasan dan tujuan dengan data yang dipakai: MOT17 dan MOT20.</li>
-            <li><b>Bab 3</b>Perbarui perangkat keras (GTX 1650 SUPER), ambang tracker, dan data utama.</li>
-            <li><b>Bab 4</b>Selesaikan 1 catatan TODO.</li>
-            <li><b>Bab 5</b>Tanya Prof. Agus: 5.6.2 (gambar 1280 px) dipakai atau tidak. Beri catatan di 5.8 (MMPTRACK).</li>
-            <li><b>Bab 6</b>Rapikan 6.2 sebagai kesimpulan sementara.</li>
-            <li><b>Pustaka</b>Cocokkan dengan sumber di Bab 4–6.</li>
-            <li><b>Dosen</b>Pastikan cakupan semhas ke Prof. Agus.</li>
+            <li>Ganti judul jadi naskah skripsi</li>
+            <li>Tulis ulang abstrak</li>
+            <li>Revisi Bab 1 dan Bab 3</li>
+            <li>Rapikan Bab 4–6</li>
+            <li>Tanya Prof. Agus soal cakupan</li>
           </ul>
         </section>
         <section>
-          <h3>Sebelum sidang akhir <small>Jan 2027</small></h3>
+          <h3>Sidang akhir</h3>
           <ul>
-            <li><b>Revisi</b>Kerjakan masukan dari seminar hasil.</li>
-            <li><b>Bab 5</b>Jalankan skenario standar (MMPTRACK, minimal 10 klip) kalau akses data didapat.</li>
-            <li><b>Bab 6</b>Tulis kesimpulan akhir dan saran.</li>
-            <li><b>Bab 2</b>Tambah sumber yang dipakai di Bab 5–6.</li>
-            <li><b>Lampiran</b>Buat lampiran: kode, tabel lengkap, contoh heatmap.</li>
-            <li><b>Abstrak</b>Perbarui dengan hasil akhir.</li>
+            <li>Kerjakan revisi semhas</li>
+            <li>Tambah data MMPTRACK</li>
+            <li>Tulis kesimpulan akhir</li>
+            <li>Buat lampiran</li>
           </ul>
         </section>
       </div>
@@ -234,7 +228,7 @@
   let timer = null;
   const set = (open) => {
     clearTimeout(timer);
-    b.setAttribute('aria-expanded', String(open)); t.hidden = !open; card.classList.toggle('wide', open);
+    b.setAttribute('aria-expanded', String(open)); t.hidden = !open;
   };
   b.addEventListener('click', () => set(b.getAttribute('aria-expanded') !== 'true'));
   // the list hides by itself: when the pointer leaves the card, on a click elsewhere, or with Escape
