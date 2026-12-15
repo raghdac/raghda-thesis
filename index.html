@@ -100,6 +100,28 @@
   .files .tg { font-family: var(--mono); font-size: 0.65rem; font-weight: 500; color: #fff; background: #c0392b; border-radius: 3px; padding: 2px 5px; }
   .files .nm { font-size: 0.92rem; font-weight: 500; }
   .files .mt { font-family: var(--mono); font-size: 0.72rem; color: var(--ink-2); white-space: nowrap; }
+  .log summary { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 10px; padding: 9px 12px; cursor: pointer; list-style: none; color: var(--accent); }
+  .log summary::-webkit-details-marker { display: none; }
+  .log summary:hover { background: var(--bg); }
+  .log summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .log .chev { font-size: 0.7rem; transition: transform .2s; }
+  .log[open] .chev { transform: rotate(180deg); }
+  .rail { position: relative; border-top: 1px solid var(--rule); padding: 10px 0 8px; }
+  .rail::before { content: ""; position: absolute; left: 18px; top: 46px; bottom: 36px; width: 2px; background: var(--rule); }
+  .rail p { margin: 0; padding: 4px 12px 2px 36px; font-family: var(--mono); font-size: 0.72rem; color: var(--ink-2); position: relative; }
+  .rail p:not(:first-child) { margin-top: 8px; }
+  .files .rail a, .files .rail a:hover { display: block; position: relative; padding: 6px 12px 6px 36px; background: none; }
+  .rail a::before { content: ""; position: absolute; left: 14px; top: 13px; width: 10px; height: 10px; box-sizing: border-box; border: 2px solid var(--accent); border-radius: 50%; background: var(--surface); }
+  .rail p + a:first-of-type::before { background: var(--accent); }
+  .rail .msg { display: block; font-size: 0.88rem; font-weight: 500; line-height: 1.4; }
+  .files .rail a:hover .msg { text-decoration: underline; }
+  .rail .mt { display: block; }
+  .rail .mt b { font-weight: 500; color: var(--accent); }
+  @media (max-width: 480px) {
+    .files a, .files .off { grid-template-columns: auto 1fr; row-gap: 0; }
+    .files a .tg, .files .off .tg { grid-row: 1 / 3; }
+    .files a .mt, .files .off .mt { grid-column: 2; }
+  }
   .mini a.en::before { background: var(--accent); }
   .mini a { min-height: 34px; box-sizing: border-box; }
   @media (hover: none), (max-width: 560px) { .peek { display: none; } }
@@ -242,12 +264,21 @@
       <div class="files">
         <span class="off" aria-disabled="true"><span class="tg">PDF</span><span class="nm">Draft sidang akhir</span><span class="mt">belum · setelah semhas</span></span>
         <a href="naskah/naskah-draf-semhas-2026-12-15-v6.pdf"><span class="tg">PDF</span><span class="nm">Draft semhas v6</span><span class="mt">112 hlm · 15 Des 2026</span></a>
-        <a href="naskah/naskah-draf-semhas-2026-12-15-v5.pdf"><span class="tg">PDF</span><span class="nm">Draft semhas v5</span><span class="mt">115 hlm · 15 Des 2026</span></a>
-        <a href="naskah/naskah-draf-semhas-2026-12-15-v4.pdf"><span class="tg">PDF</span><span class="nm">Draft semhas v4</span><span class="mt">110 hlm · 15 Des 2026</span></a>
-        <a href="naskah/naskah-draf-semhas-2026-12-15-v3.pdf"><span class="tg">PDF</span><span class="nm">Draft semhas v3</span><span class="mt">110 hlm · 15 Des 2026</span></a>
-        <a href="naskah/naskah-draf-semhas-2026-12-15.pdf"><span class="tg">PDF</span><span class="nm">Draft semhas v2</span><span class="mt">107 hlm · 15 Des 2026</span></a>
-        <a href="naskah/naskah-draf-semhas-2026-12-14.pdf"><span class="tg">PDF</span><span class="nm">Draft semhas v1</span><span class="mt">97 hlm · 14 Des 2026</span></a>
-        <a href="naskah/proposal-sempro-2026-07-26.pdf"><span class="tg">PDF</span><span class="nm">Proposal sempro</span><span class="mt">68 hlm · 26 Jul 2026</span></a>
+        <details class="log">
+          <summary><span class="nm">Riwayat versi</span><span class="mt">7 versi</span><span class="chev" aria-hidden="true">▼</span></summary>
+          <div class="rail">
+            <p>15 Des 2026</p>
+            <a href="naskah/naskah-draf-semhas-2026-12-15-v6.pdf"><span class="msg">Format tabel diseragamkan, sitasi dicek ulang</span><span class="mt"><b>v6</b> · 112 hlm</span></a>
+            <a href="naskah/naskah-draf-semhas-2026-12-15-v5.pdf"><span class="msg">Format keterangan gambar, contoh kode</span><span class="mt"><b>v5</b> · 115 hlm</span></a>
+            <a href="naskah/naskah-draf-semhas-2026-12-15-v4.pdf"><span class="msg">Semua sumber dicek dan dikoreksi</span><span class="mt"><b>v4</b> · 110 hlm</span></a>
+            <a href="naskah/naskah-draf-semhas-2026-12-15-v3.pdf"><span class="msg">Isi dikoreksi, lampiran ditambah</span><span class="mt"><b>v3</b> · 110 hlm</span></a>
+            <a href="naskah/naskah-draf-semhas-2026-12-15.pdf"><span class="msg">Format DIKE, halaman awal dilengkapi</span><span class="mt"><b>v2</b> · 107 hlm</span></a>
+            <p>14 Des 2026</p>
+            <a href="naskah/naskah-draf-semhas-2026-12-14.pdf"><span class="msg">Bab 1–6 digabung jadi satu naskah</span><span class="mt"><b>v1</b> · 97 hlm</span></a>
+            <p>26 Jul 2026</p>
+            <a href="naskah/proposal-sempro-2026-07-26.pdf"><span class="msg">Proposal untuk seminar proposal</span><span class="mt"><b>sempro</b> · 68 hlm</span></a>
+          </div>
+        </details>
       </div>
       <div class="todo" id="todo" hidden>
         <section>
