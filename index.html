@@ -163,6 +163,14 @@
   .big { border: 0; padding: 0; background: none; width: min(760px, 94vw); max-width: none; max-height: 94vh; margin: auto; border-radius: 8px; overflow: auto; overscroll-behavior: contain; cursor: zoom-out; }
   .big::backdrop { background: rgba(0, 0, 0, 0.6); }
   .big img { display: block; width: 100%; height: auto; }
+  /* study programme agenda, as photos */
+  .agenda { margin-top: 28px; }
+  .agenda h2 { margin: 0 0 4px; font-size: 1.1rem; }
+  .agenda p { margin: 0 0 12px; font-size: 0.92rem; }
+  .agenda .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 16px; }
+  .agenda button { appearance: none; padding: 0; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; background: #fff; cursor: zoom-in; }
+  .agenda img { display: block; width: 100%; height: auto; }
+  .big.wide { width: min(1260px, 96vw); }
 </style>
 </head>
 <body>
@@ -240,6 +248,14 @@
       </div>
     </div>
   </main>
+  <section class="agenda">
+    <h2>Agenda prodi</h2>
+    <p>Sidang 11–15 Jan, unggah sebelum pengumuman 8 Jan. Seminar, unggah paling lambat 22 Jan 2027.</p>
+    <div class="shots">
+      <button type="button"><img src="prev/agenda-1.jpg" width="1260" height="1005" loading="lazy" alt="Agenda prodi Elins semester gasal 2026/2027: jadwal KRS, ujian skripsi dan ujian proposal"></button>
+      <button type="button"><img src="prev/agenda-2.jpg" width="1260" height="1005" loading="lazy" alt="Agenda prodi Elins semester gasal 2026/2027: ujian seminar, kalender akademik dan periode wisuda"></button>
+    </div>
+  </section>
 </div>
 <script>
 {
@@ -284,15 +300,15 @@
 </script>
 <dialog class="big" id="big" aria-label="Syarat pendaftaran"><img alt=""></dialog>
 <script>
-  // a click on a step shows its requirement page large, on this page; a click or Escape closes it
+  // a click on a step or an agenda photo shows it large, on this page; a click or Escape closes it
   const big = document.getElementById('big');
-  document.querySelectorAll('.req-li').forEach((li) => {
+  document.querySelectorAll('.req-li, .agenda button').forEach((li) => {
     const open = () => {
       const from = li.querySelector('img'), to = big.querySelector('img');
-      to.src = from.src; to.alt = from.alt; big.showModal(); big.scrollTop = 0;
+      to.src = from.src; to.alt = from.alt; big.classList.toggle('wide', from.naturalWidth > from.naturalHeight); big.showModal(); big.scrollTop = 0;
     };
     li.addEventListener('click', open);
-    li.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target === li) open(); });
+    li.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target === li && li.tagName !== 'BUTTON') open(); });
   });
   big.addEventListener('click', () => big.close());
   big.addEventListener('close', () => setTimeout(() => document.activeElement && document.activeElement.blur()));
