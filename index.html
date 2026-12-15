@@ -121,6 +121,16 @@
   .timeline .done .tag { background: #e3eef5; color: var(--accent); }
   .timeline .next .tag { background: #fff3c2; color: #6b5200; }
   .timeline li:not(.done):not(.next) b { color: var(--ink-2); }
+  /* steps with a requirements preview */
+  .timeline .req-li { cursor: default; outline: none; }
+  .timeline .req-li b { border-bottom: 1px dashed currentColor; }
+  .timeline .req-li:hover, .timeline .req-li:focus-within { z-index: 8; }
+  .req { position: absolute; top: 100%; left: 50%; width: 380px; max-width: calc(100vw - 32px); padding-top: 12px; text-align: left; opacity: 0; visibility: hidden;
+         transform: translate(-50%, 6px); transition: opacity .18s ease, transform .18s ease, visibility .18s; }
+  .req-li:last-child .req { left: auto; right: 0; transform: translate(0, 6px); }
+  .req-li:hover .req, .req-li:focus-within .req { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+  .req-li:last-child:hover .req, .req-li:last-child:focus-within .req { transform: translate(0, 0); }
+  .req img { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--rule); border-radius: 8px; box-shadow: 0 14px 34px rgba(0, 0, 0, 0.18); }
   /* clock: today's date and time to the millisecond, in capitals, Jakarta time */
   .clock { text-align: center; font-family: var(--mono); text-transform: uppercase; color: var(--accent); padding-bottom: 10px; border-bottom: 1px solid var(--rule); margin-bottom: 6px; }
   .clock .date { font-size: clamp(0.95rem, 2.6vw, 1.15rem); letter-spacing: 0.14em; font-weight: 500; }
@@ -169,8 +179,10 @@
       · Elektronika dan Instrumentasi, Universitas Gadjah Mada</p>
     <ol class="timeline" aria-label="Tahapan skripsi">
       <li class="done"><span class="dot">✓</span><b>Seminar proposal</b><span class="when">26 Jul 2026</span><span class="tag">Selesai</span></li>
-      <li class="next"><span class="dot"></span><b>Seminar hasil</b><span class="when">Jan 2027</span><span class="tag">Berikutnya</span></li>
-      <li><span class="dot"></span><b>Sidang akhir</b><span class="when">Jan 2027</span></li>
+      <li class="next req-li" tabindex="0"><span class="dot"></span><b>Seminar hasil</b><span class="when">Jan 2027</span><span class="tag">Berikutnya</span>
+        <a class="req" href="https://simpan.ugm.ac.id/s/A72HlBjCnxUVfqz#pdfviewer" target="_blank" rel="noopener"><img src="prev/syarat-semhas.jpg" width="760" height="1075" alt="Syarat daftar seminar hasil, buka PDF"></a></li>
+      <li class="req-li" tabindex="0"><span class="dot"></span><b>Sidang akhir</b><span class="when">Jan 2027</span>
+        <a class="req" href="https://simpan.ugm.ac.id/s/IAOpGRcEECV6h0z#pdfviewer" target="_blank" rel="noopener"><img src="prev/syarat-sidang.jpg" width="760" height="1251" alt="Syarat daftar sidang akhir, buka PDF"></a></li>
     </ol>
   </header>
 
