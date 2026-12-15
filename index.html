@@ -122,10 +122,10 @@
   .timeline .next .tag { background: #fff3c2; color: #6b5200; }
   .timeline li:not(.done):not(.next) b { color: var(--ink-2); }
   /* steps with a requirements preview */
-  .timeline .req-li { cursor: default; outline: none; }
+  .timeline .req-li { cursor: pointer; outline: none; }
   .timeline .req-li b { border-bottom: 1px dashed currentColor; }
   .timeline .req-li:hover, .timeline .req-li:focus-within { z-index: 8; }
-  .req { position: absolute; top: 100%; left: 50%; width: 380px; max-width: calc(100vw - 32px); padding-top: 12px; text-align: left; opacity: 0; visibility: hidden;
+  .req { appearance: none; border: 0; background: none; padding: 0; font: inherit; cursor: zoom-in; position: absolute; top: 100%; left: 50%; width: 380px; max-width: calc(100vw - 32px); padding-top: 12px; text-align: left; opacity: 0; visibility: hidden;
          transform: translate(-50%, 6px); transition: opacity .18s ease, transform .18s ease, visibility .18s; }
   .req-li:last-child .req { left: auto; right: 0; transform: translate(0, 6px); }
   .req-li:hover .req, .req-li:focus-within .req { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
@@ -159,6 +159,10 @@
   .card .doc i:first-child { background: var(--accent); width: 70%; height: 5px; }
   .card b { display: block; font-size: 0.9rem; }
   .card small { color: var(--ink-2); font-family: var(--mono); font-size: 0.72rem; }
+  /* requirement page, opened large on this page */
+  .big { border: 0; padding: 0; background: none; width: min(760px, 94vw); max-width: none; max-height: 94vh; margin: auto; border-radius: 8px; overflow: auto; overscroll-behavior: contain; cursor: zoom-out; }
+  .big::backdrop { background: rgba(0, 0, 0, 0.6); }
+  .big img { display: block; width: 100%; height: auto; }
 </style>
 </head>
 <body>
@@ -180,9 +184,9 @@
     <ol class="timeline" aria-label="Tahapan skripsi">
       <li class="done"><span class="dot">✓</span><b>Seminar proposal</b><span class="when">26 Jul 2026</span><span class="tag">Selesai</span></li>
       <li class="next req-li" tabindex="0"><span class="dot"></span><b>Seminar hasil</b><span class="when">Jan 2027</span><span class="tag">Berikutnya</span>
-        <a class="req" href="https://simpan.ugm.ac.id/s/A72HlBjCnxUVfqz#pdfviewer" target="_blank" rel="noopener"><img src="prev/syarat-semhas.jpg" width="760" height="1075" alt="Syarat daftar seminar hasil, buka PDF"></a></li>
+        <button type="button" class="req"><img src="prev/syarat-semhas.jpg" width="760" height="1075" alt="Syarat daftar seminar hasil"></button></li>
       <li class="req-li" tabindex="0"><span class="dot"></span><b>Sidang akhir</b><span class="when">Jan 2027</span>
-        <a class="req" href="https://simpan.ugm.ac.id/s/IAOpGRcEECV6h0z#pdfviewer" target="_blank" rel="noopener"><img src="prev/syarat-sidang.jpg" width="760" height="1251" alt="Syarat daftar sidang akhir, buka PDF"></a></li>
+        <button type="button" class="req"><img src="prev/syarat-sidang.jpg" width="760" height="1251" alt="Syarat daftar sidang akhir"></button></li>
     </ol>
   </header>
 
@@ -277,6 +281,21 @@
   document.addEventListener('click', (e) => { if (!t.hidden && !card.contains(e.target)) set(false); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !t.hidden) { set(false); b.focus(); } });
 }
+</script>
+<dialog class="big" id="big" aria-label="Syarat pendaftaran"><img alt=""></dialog>
+<script>
+  // a click on a step shows its requirement page large, on this page; a click or Escape closes it
+  const big = document.getElementById('big');
+  document.querySelectorAll('.req-li').forEach((li) => {
+    const open = () => {
+      const from = li.querySelector('img'), to = big.querySelector('img');
+      to.src = from.src; to.alt = from.alt; big.showModal(); big.scrollTop = 0;
+    };
+    li.addEventListener('click', open);
+    li.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target === li) open(); });
+  });
+  big.addEventListener('click', () => big.close());
+  big.addEventListener('close', () => setTimeout(() => document.activeElement && document.activeElement.blur()));
 </script>
 </body>
 </html>
