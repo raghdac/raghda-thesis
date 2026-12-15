@@ -153,16 +153,29 @@
   .req-li:hover .req, .req-li:focus-within .req { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
   .req-li:last-child:hover .req, .req-li:last-child:focus-within .req { transform: translate(0, 0); }
   .req img { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--rule); border-radius: 8px; box-shadow: 0 14px 34px rgba(0, 0, 0, 0.18); }
-  /* clock: today's date and time to the millisecond, in capitals, Jakarta time */
-  .clock { text-align: center; font-family: var(--mono); text-transform: uppercase; color: var(--accent); padding-bottom: 10px; border-bottom: 1px solid var(--rule); margin-bottom: 6px; }
-  .clock .date { font-size: clamp(0.95rem, 2.6vw, 1.15rem); letter-spacing: 0.14em; font-weight: 500; }
-  .clock .time { font-size: clamp(2.2rem, 9vw, 3.6rem); font-weight: 500; line-height: 1.1; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; }
-  .clock .time .ms { color: #a3201a; }
-  .clock .tz { font-size: 0.75rem; letter-spacing: 0.2em; color: var(--ink-2); }
-  .clock .left { margin-top: 12px; display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 4px 12px; color: #a3201a; }
-  .clock .left .n { font-size: clamp(1.1rem, 3.6vw, 1.5rem); font-weight: 500; font-variant-numeric: tabular-nums; letter-spacing: 0.04em; }
-  .clock .left .l { font-size: 0.75rem; letter-spacing: 0.22em; }
-  .clock .tz { font-size: 0.75rem; letter-spacing: 0.2em; color: var(--ink-2); }
+  /* clock panel: the time now (Jakarta) on the left, the countdown to January on the right; navy and yellow as on the slides */
+  .clock { display: grid; grid-template-columns: 1.1fr 1fr; background: linear-gradient(135deg, #00446a 0%, #002c45 100%); color: #fff; border-radius: 14px;
+           border-bottom: 4px solid var(--yellow); font-family: var(--mono); text-transform: uppercase; overflow: hidden; box-shadow: 0 14px 34px rgba(0, 68, 106, 0.18); }
+  .clock > div { padding: 22px 26px; display: flex; flex-direction: column; justify-content: center; gap: 8px; min-width: 0; }
+  .clock .count { border-left: 1px solid rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.04); }
+  .clock .lab { display: flex; align-items: center; gap: 8px; font-size: 0.72rem; letter-spacing: 0.18em; color: #b9d3e2; }
+  .clock .live { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--yellow); animation: live 2s ease-in-out infinite; }
+  @keyframes live { 50% { opacity: 0.25; } }
+  .clock .time { font-size: clamp(2.1rem, 6.2vw, 3.1rem); font-weight: 500; line-height: 1.05; letter-spacing: 0.01em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .clock .ms { color: var(--yellow); font-size: 0.5em; }
+  .clock .date { font-size: 0.85rem; letter-spacing: 0.12em; color: #dbe8f0; }
+  .cells { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .cells[hidden] { display: none; }
+  .cells div { display: flex; flex-direction: column; gap: 3px; padding: 10px 2px 8px; text-align: center; border-radius: 8px;
+               background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.12); }
+  .cells b { font-size: clamp(1.2rem, 3.2vw, 1.65rem); font-weight: 500; line-height: 1.1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .cells span { font-size: 0.62rem; letter-spacing: 0.16em; color: #b9d3e2; }
+  @media (max-width: 640px) {
+    .clock { grid-template-columns: 1fr; }
+    .clock > div { padding: 18px 18px; }
+    .clock .count { border-left: 0; border-top: 1px solid rgba(255, 255, 255, 0.16); }
+  }
+  @media (prefers-reduced-motion: reduce) { .clock .live { animation: none; } }
   /* name links with a hover preview card */
   .who { color: var(--ink-2); font-size: 0.9rem; }
   .pv { position: relative; display: inline-block; }
@@ -197,7 +210,18 @@
   /* study programme agenda, as photos */
   .agenda { margin-top: 28px; }
   .agenda h2 { margin: 0 0 4px; font-size: 1.1rem; }
-  .agenda p { margin: 0 0 12px; font-size: 0.92rem; }
+  .agenda h2 { margin-bottom: 12px; }
+  /* key dates as calendar leaves instead of a sentence: navy = final defence, yellow = results seminar */
+  .dates { list-style: none; margin: 0 0 16px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .dates li { display: flex; align-items: center; gap: 14px; min-width: 0; padding: 10px 14px 10px 10px; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; }
+  .leaf { flex: none; min-width: 84px; border: 1px solid var(--accent); border-radius: 8px; overflow: hidden; text-align: center; font-family: var(--mono); background: #fff; }
+  .leaf i { display: block; padding: 3px 6px; font-style: normal; font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase; color: #fff; background: var(--accent); }
+  .leaf b { display: block; padding: 5px 8px 6px; font-size: 1.3rem; font-weight: 600; line-height: 1.1; color: var(--accent); white-space: nowrap; }
+  .dates .what { display: flex; flex-direction: column; gap: 4px; font-size: 0.92rem; font-weight: 600; line-height: 1.25; }
+  .dates .what svg { width: 20px; height: 20px; color: var(--accent); }
+  .dates .sem .leaf { border-color: #b08f00; }
+  .dates .sem .leaf i { background: var(--yellow); color: #3d3000; }
+  @media (max-width: 700px) { .dates { grid-template-columns: 1fr; } }
   .agenda .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 16px; }
   .agenda button { appearance: none; padding: 0; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; background: #fff; cursor: zoom-in; }
   .agenda img { display: block; width: 100%; height: auto; }
@@ -207,60 +231,127 @@
   .sheet a:hover, .sheet a:focus-visible { background: rgba(0, 92, 190, 0.16); outline: 1.5px solid #005cbe; }
   /* title block: centred like the clock and the timeline */
   .eyebrow, h1, .who { text-align: center; }
-  .eyebrow { margin-top: 18px; }
-  h1 { max-width: none; font-size: clamp(1.35rem, 3.3vw, 1.75rem); line-height: 1.3; }
+  .eyebrow { margin-top: 22px; display: flex; align-items: center; justify-content: center; gap: 14px; color: var(--accent); font-weight: 500; letter-spacing: 0.22em; }
+  .eyebrow::before, .eyebrow::after { content: ""; width: 36px; height: 2px; border-radius: 1px; background: var(--yellow); }
+  h1 { max-width: none; font-size: clamp(1.4rem, 3.5vw, 1.9rem); line-height: 1.28; }
   .prodi { display: block; margin-top: 2px; font-size: 0.9em; }
   @media (hover: none), (max-width: 560px) { span.card { display: none !important; } }
   @media (min-width: 800px) { h1 span { display: block; } }
+  /* ---- UGM theme (16 Dec 2026): letterhead with the logo, one navy hero holding the title and the clock, yellow accents ---- */
+  .page { gap: 24px; justify-content: flex-start; padding-block: 28px 56px; }
+  .brand { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 14px; border-bottom: 3px solid var(--yellow); }
+  .brand img { display: block; height: 54px; width: auto; mix-blend-mode: multiply; }  /* the logo file has a white background */
+  .brand .unit { display: flex; flex-direction: column; text-align: right; font-size: 0.8rem; line-height: 1.4; color: var(--ink-2); }
+  .brand .unit b { font-size: 0.95rem; font-weight: 600; color: var(--accent); }
+  header.hero { display: block; position: relative; color: #fff; background: linear-gradient(135deg, #00446a 0%, #002c45 100%); border-radius: 16px;
+                border-bottom: 5px solid var(--yellow); box-shadow: 0 18px 40px rgba(0, 68, 106, 0.2); }
+  .hero .top { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 34px 36px 30px; }
+  /* line drawing of the UGM main building, faint, on the right */
+  .hero .top::after { content: ""; position: absolute; inset: 0 0 0 40%; background: url(prev/balairung.png) right bottom / auto 122% no-repeat; opacity: 0.17; pointer-events: none;
+                      border-top-right-radius: 16px; -webkit-mask-image: linear-gradient(to right, transparent, #000 45%); mask-image: linear-gradient(to right, transparent, #000 45%); }
+  .hero .top > * { position: relative; z-index: 1; }
+  .hero .top > .who { z-index: 2; }
+  .hero .eyebrow { margin: 0; justify-content: flex-start; gap: 12px; color: var(--yellow); text-align: left; }
+  .hero .eyebrow::after { content: none; }
+  .hero h1 { text-align: left; color: #fff; font-size: clamp(1.3rem, 3.2vw, 1.75rem); line-height: 1.28; }
+  .hero .who { text-align: left; color: #dbe8f0; font-size: 1rem; }
+  .hero .pv > a { color: #fff; background-size: 100% 2px; }
+  .hero .pv > a:hover, .hero .pv > a:focus-visible { color: var(--yellow); }
+  .hero .clock { background: rgba(0, 0, 0, 0.18); border-top: 1px solid rgba(255, 255, 255, 0.14); border-bottom: 0; border-radius: 0 0 12px 12px; box-shadow: none; }
+  .hero .clock .count { background: none; }
+  .timeline { margin: 0; padding: 20px 0 16px; background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; }
+  .timeline::before, .timeline::after { top: 29px; }
+  .timeline .dot { background: var(--surface); }
+  .choices { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .choice { border-radius: 12px; gap: 10px; padding: 18px 20px 20px; }
+  .choice:hover, .choice:focus-within { border-top-color: var(--yellow); }
+  .ico { flex: none; width: 44px; height: 44px; border-radius: 10px; display: grid; place-items: center; background: var(--accent); color: var(--yellow); font-style: normal; }
+  .ico svg { width: 24px; height: 24px; }
+  .choice .head { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; }
+  .choice .head .prog { margin: 0 0 0 auto; }
+  .peek { top: 16px; right: 16px; transform: translateX(8px); }
+  .choice:hover .peek, .choice:focus-within .peek { transform: none; }
+  .peek img, .peek.doc img { height: 52px; }
+  .agenda h2 { display: flex; align-items: center; gap: 10px; }
+  .agenda h2::before { content: ""; width: 6px; height: 1.05em; border-radius: 2px; background: var(--yellow); }
+  @media (max-width: 780px) { .choices { grid-template-columns: 1fr; } }
+  @media (max-width: 640px) {
+    .brand img { height: 42px; }
+    .brand .unit span { display: none; }
+    .brand .unit b { font-size: 0.82rem; }
+    .hero .top { padding: 24px 18px 22px; }
+    .hero .top::after { inset: 0; opacity: 0.1; }
+  }
 </style>
 </head>
 <body>
 <div class="page">
-  <header>
-    <div class="clock" aria-label="Current date and time">
-      <div class="date" id="cdate">&nbsp;</div>
-      <div class="time" id="ctime">&nbsp;</div>
-      <div class="tz">WIB · Yogyakarta</div>
-      <div class="left"><span class="n" id="cleft">&nbsp;</span><span class="l" id="cleftl">to January</span></div>
+  <div class="brand">
+    <img src="slides/assets/ugm-logo.png" alt="Universitas Gadjah Mada">
+    <span class="unit"><b>Elektronika dan Instrumentasi</b><span>Departemen Ilmu Komputer dan Elektronika · FMIPA</span></span>
+  </div>
+  <header class="hero">
+    <div class="top">
+      <span class="eyebrow">Undergraduate Thesis</span>
+      <h1><span>A Comparative Analysis of YOLO and DeepSORT-based</span> <span>Tracking Combinations for Customer Movement Heatmap</span> <span>in Retail Environments</span></h1>
+      <p class="who">R.
+        <span class="pv"><a href="https://www.linkedin.com/in/raghdaparardhya/">Raghda</a><span class="card" aria-hidden="true"><span class="ic li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></span><span><b>LinkedIn</b>Profil, pengalaman, dan proyek.<br><small>linkedin.com/in/raghdaparardhya</small></span></span></span>
+        Hassa Parardhya
+        <span class="pv"><a href="https://docs.google.com/document/d/1IvyLvLo5Egv07O8A6Wooa2_zyadWJTp6cNQXFW2PHks/view?usp=sharing">Cornika</a><span class="card" aria-hidden="true"><span class="ic doc"><i></i><i></i><i></i><i></i><i></i><i></i></span><span><b>CV</b>Riwayat pendidikan dan pengalaman.<br><small>Google Docs · hanya lihat</small></span></span></span></p>
     </div>
-    <span class="eyebrow">Skripsi S1</span>
-    <h1><span>A Comparative Analysis of YOLO and DeepSORT-based</span> <span>Tracking Combinations for Customer Movement Heatmap</span> <span>in Retail Environments</span></h1>
-    <p class="who">R.
-      <span class="pv"><a href="https://www.linkedin.com/in/raghdaparardhya/">Raghda</a><span class="card" aria-hidden="true"><span class="ic li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></span><span><b>LinkedIn</b>Profil, pengalaman, dan proyek.<br><small>linkedin.com/in/raghdaparardhya</small></span></span></span>
-      Hassa Parardhya
-      <span class="pv"><a href="https://docs.google.com/document/d/1IvyLvLo5Egv07O8A6Wooa2_zyadWJTp6cNQXFW2PHks/view?usp=sharing">Cornika</a><span class="card" aria-hidden="true"><span class="ic doc"><i></i><i></i><i></i><i></i><i></i><i></i></span><span><b>CV</b>Riwayat pendidikan dan pengalaman.<br><small>Google Docs · hanya lihat</small></span></span></span>
-     <span class="prodi">Elektronika dan Instrumentasi, Universitas Gadjah Mada</span></p>
-    <ol class="timeline" aria-label="Tahapan skripsi">
-      <li class="done"><span class="dot">✓</span><b>Seminar proposal</b><span class="when">26 Jul 2026</span><span class="tag">Selesai</span></li>
-      <li class="next req-li" tabindex="0"><span class="dot"></span><b>Seminar hasil</b><span class="when">Jan 2027</span><span class="tag">Berikutnya</span>
-        <button type="button" class="req"><img src="prev/syarat-semhas.jpg" width="760" height="1075" alt="Syarat daftar seminar hasil"></button></li>
-      <li class="req-li" tabindex="0"><span class="dot"></span><b>Sidang akhir</b><span class="when">Jan 2027</span>
-        <button type="button" class="req"><img src="prev/syarat-sidang.jpg" width="760" height="1251" alt="Syarat daftar sidang akhir"></button></li>
-    </ol>
+    <div class="clock" aria-label="Current date and time">
+      <div class="now">
+        <div class="lab"><i class="live"></i>Now · WIB · Yogyakarta</div>
+        <div class="time" id="ctime">&nbsp;</div>
+        <div class="date" id="cdate">&nbsp;</div>
+      </div>
+      <div class="count">
+        <div class="lab" id="cleftl">To January 2027</div>
+        <div class="cells" id="cells">
+          <div><b id="cd">&nbsp;</b><span>days</span></div>
+          <div><b id="ch">&nbsp;</b><span>hours</span></div>
+          <div><b id="cm">&nbsp;</b><span>min</span></div>
+          <div><b id="cs">&nbsp;</b><span>sec</span></div>
+        </div>
+      </div>
+    </div>
   </header>
+  <ol class="timeline" aria-label="Tahapan skripsi">
+    <li class="done"><span class="dot">✓</span><b>Seminar proposal</b><span class="when">26 Jul 2026</span><span class="tag">Selesai</span></li>
+    <li class="next req-li" tabindex="0"><span class="dot"></span><b>Seminar hasil</b><span class="when">Jan 2027</span><span class="tag">Berikutnya</span>
+      <button type="button" class="req"><img src="prev/syarat-semhas.jpg" width="760" height="1075" alt="Syarat daftar seminar hasil"></button></li>
+    <li class="req-li" tabindex="0"><span class="dot"></span><b>Sidang akhir</b><span class="when">Jan 2027</span>
+      <button type="button" class="req"><img src="prev/syarat-sidang.jpg" width="760" height="1251" alt="Syarat daftar sidang akhir"></button></li>
+  </ol>
 
   <main class="choices">
     <div class="choice">
+      <i class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8M10.5 8v4l3.5-2z"/></svg></i>
       <a class="main" href="slides/">Slide</a>
       <div class="mini"><a data-tag="PDF" href="slides/slides.pdf" download="Seminar Hasil Presentation - Raghda Hassa Parardhya Cornika.pdf">Unduh slide</a></div>
       <span class="peek" aria-hidden="true"><img src="prev/slide.jpg" alt=""></span>
     </div>
     <div class="choice">
+      <i class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V11M10 20V5M16 20v-6M2 20h20"/><circle cx="19" cy="6" r="2.2"/></svg></i>
       <a class="main" href="results/?lang=id">Demo dan hasil</a>
       <div class="mini"><a data-tag="EN" class="en" href="results/?lang=en">English version</a></div>
       <span class="peek" aria-hidden="true"><img src="video/workspace_MOT20-02.jpg" alt=""></span>
     </div>
     <div class="choice">
+      <i class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11h-9l-4 4v-4H4z"/><path d="M8 9h8M8 12h5"/></svg></i>
       <a class="main" href="https://claude.ai/artifact/4HqkFxnURVg9HYfR1ioJXQ">Penjelasan slide</a>
       <div class="mini"><a data-tag="ID" class="en" href="https://claude.ai/artifact/4HqkFxnURVg9HYfR1ioJXQ">Catatan per slide</a></div>
       <span class="peek" aria-hidden="true"><img src="prev/notes.jpg" alt=""></span>
     </div>
-    <div class="choice">
-      <h2 class="ttl">Naskah skripsi</h2>
-      <button type="button" class="prog" id="progbtn" aria-expanded="false" aria-controls="todo" title="Lihat yang masih perlu dikerjakan">
-        <span class="pbar"><i style="width:50%;background:#1d7a4a"></i><i style="width:50%;background:#e0a100"></i></span>
-        <span class="pnum">10/10 bagian ditulis</span><span class="chev">▼</span>
-      </button>
+    <div class="choice wide">
+      <div class="head">
+        <i class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/></svg></i>
+        <h2 class="ttl">Naskah skripsi</h2>
+        <button type="button" class="prog" id="progbtn" aria-expanded="false" aria-controls="todo" title="Lihat yang masih perlu dikerjakan">
+          <span class="pbar"><i style="width:50%;background:#1d7a4a"></i><i style="width:50%;background:#e0a100"></i></span>
+          <span class="pnum">10/10 bagian ditulis</span><span class="chev">▼</span>
+        </button>
+      </div>
       <div class="files">
         <span class="off" aria-disabled="true"><span class="tg">PDF</span><span class="nm">Draft sidang akhir</span><span class="mt">belum · setelah semhas</span></span>
         <a href="naskah/naskah-draf-semhas-2026-12-16-v7.pdf"><span class="tg">PDF</span><span class="nm">Draft semhas v7</span><span class="mt">112 hlm · 16 Des 2026</span></a>
@@ -310,7 +401,11 @@
   </main>
   <section class="agenda">
     <h2>Agenda prodi</h2>
-    <p>Sidang 11–15 Jan, unggah sebelum pengumuman 8 Jan. Seminar, unggah paling lambat 22 Jan 2027.</p>
+    <ul class="dates" aria-label="Tanggal penting Januari 2027">
+      <li><span class="leaf"><i>Jan 2027</i><b>8</b></span><span class="what"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>Batas unggah sidang</span></li>
+      <li><span class="leaf"><i>Jan 2027</i><b>11–15</b></span><span class="what"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8M8 12l3-3 2 2 3-4"/></svg>Sidang akhir</span></li>
+      <li class="sem"><span class="leaf"><i>Jan 2027</i><b>22</b></span><span class="what"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>Batas unggah seminar</span></li>
+    </ul>
     <div class="shots">
       <button type="button"><img src="prev/agenda-1.jpg" width="1260" height="1005" loading="lazy" alt="Agenda prodi Elins semester gasal 2026/2027: jadwal KRS, ujian skripsi dan ujian proposal"></button>
       <button type="button"><img src="prev/agenda-2.jpg" width="1260" height="1005" loading="lazy" alt="Agenda prodi Elins semester gasal 2026/2027: ujian seminar, kalender akademik dan periode wisuda"></button>
@@ -319,7 +414,8 @@
 </div>
 <script>
 {
-  const d = document.getElementById('cdate'), t = document.getElementById('ctime'), left = document.getElementById('cleft'), leftl = document.getElementById('cleftl');
+  const $ = (id) => document.getElementById(id);
+  const d = $('cdate'), t = $('ctime'), leftl = $('cleftl'), cells = $('cells'), cd = $('cd'), ch = $('ch'), cm = $('cm'), cs = $('cs');
   const due = Date.parse('2027-01-01T00:00:00+07:00');  // results seminar and final defence are planned for January 2027
   const pad = (n, k = 2) => String(n).padStart(k, '0');
   const fd = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jakarta', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
@@ -333,8 +429,11 @@
     const ms = due - now.getTime();
     if (ms > 0) {
       const dd = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60, sec = Math.floor(ms / 1e3) % 60;
-      left.textContent = `${dd} days ${pad(h)}:${pad(m)}:${pad(sec)}.${pad(ms % 1000, 3)}`;
-    } else { left.textContent = "It is January."; leftl.textContent = ""; }
+      if (cd.textContent !== String(dd)) cd.textContent = dd;
+      if (ch.textContent !== pad(h)) ch.textContent = pad(h);
+      if (cm.textContent !== pad(m)) cm.textContent = pad(m);
+      cs.innerHTML = pad(sec) + '<span class="ms">.' + pad(ms % 1000, 3) + '</span>';
+    } else if (!cells.hidden) { cells.hidden = true; leftl.textContent = 'It is January 2027'; }
     requestAnimationFrame(tick);
   };
   tick();
