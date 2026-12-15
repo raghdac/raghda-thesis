@@ -282,6 +282,49 @@
     .hero .top { padding: 24px 18px 22px; }
     .hero .top::after { inset: 0; opacity: 0.1; }
   }
+  /* manuscript card: stage tabs, the newest draft as one large button, the history always visible, the to-do list beside it */
+  .choice .head span.prog { margin: 0 0 0 auto; cursor: default; border: 0; padding: 0; }
+  .choice .head span.prog:hover { background: none; }
+  .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 4px; background: var(--bg); border: 1px solid var(--rule); border-radius: 10px; }
+  .tabs button { appearance: none; border: 0; background: none; font: inherit; font-size: 0.92rem; font-weight: 600; color: var(--ink-2); padding: 9px 8px; border-radius: 7px; cursor: pointer;
+                 display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px 8px; transition: background .15s, color .15s; }
+  .tabs button:hover { background: var(--surface); color: var(--accent); }
+  .tabs button[aria-selected="true"] { background: var(--accent); color: #fff; box-shadow: inset 0 -3px 0 var(--yellow); }
+  .tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .tabs .n { font-family: var(--mono); font-style: normal; font-size: 0.68rem; font-weight: 500; padding: 1px 7px; border-radius: 999px; background: var(--rule); color: var(--ink-2); }
+  .tabs [aria-selected="true"] .n { background: var(--yellow); color: #3d3000; }
+  .panel { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+  .panel[hidden] { display: none; }
+  .panel.one { grid-template-columns: minmax(0, 1fr); }
+  .docs { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .docs .files { margin-top: 0; }
+  .docs .rail { border-top: 0; }
+  .docs .rail::before { top: 36px; bottom: 30px; }
+  .latest { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 10px; background: var(--accent); color: #fff; text-decoration: none;
+            transition: transform .15s, box-shadow .15s; }
+  a.latest:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(0, 68, 106, 0.25); }
+  a.latest:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+  .latest b { display: block; font-size: 1.05rem; font-weight: 600; }
+  .latest .mt { display: block; font-family: var(--mono); font-size: 0.72rem; color: #b9d3e2; }
+  .latest .tg { font-family: var(--mono); font-size: 0.65rem; font-weight: 500; color: #3d3000; background: var(--yellow); border-radius: 3px; padding: 2px 5px; }
+  .latest .go { font-size: 0.85rem; font-weight: 600; color: #002c45; background: var(--yellow); border-radius: 6px; padding: 6px 14px; }
+  .latest .go::after { content: " \2192"; }
+  .latest.off { background: var(--bg); color: var(--ink-2); border: 1px dashed #b9b8b2; cursor: not-allowed; }
+  .latest.off .mt { color: var(--ink-2); }
+  .latest.off .tg { color: #fff; background: #b9b8b2; }
+  .need { background: var(--bg); border: 1px solid var(--rule); border-radius: 10px; padding: 14px 16px; }
+  .need h3 { margin: 0 0 10px; font-size: 0.8rem; font-family: var(--mono); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+  .need ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .need li { font-size: 0.88rem; line-height: 1.4; padding-left: 20px; position: relative; }
+  .need li::before { content: ""; position: absolute; left: 0; top: 0.35em; width: 10px; height: 10px; border: 1.5px solid var(--accent); border-radius: 50%; }
+  .big .step { display: inline-flex; gap: 2px; }
+  .big .step[hidden] { display: none; }
+  .big .step button { border: 1px solid var(--rule); font-size: 1.2rem; }
+  .big .step button:disabled { opacity: 0.35; cursor: default; }
+  @media (max-width: 700px) {
+    .panel { grid-template-columns: minmax(0, 1fr); }
+    .tabs button { font-size: 0.8rem; padding: 8px 4px; }
+  }
 </style>
 </head>
 <body>
@@ -343,39 +386,38 @@
       <div class="mini"><a data-tag="ID" class="en" href="https://claude.ai/artifact/4HqkFxnURVg9HYfR1ioJXQ">Catatan per slide</a></div>
       <span class="peek" aria-hidden="true"><img src="prev/notes.jpg" alt=""></span>
     </div>
-    <div class="choice wide">
+    <div class="choice wide" id="naskah">
       <div class="head">
         <i class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/></svg></i>
         <h2 class="ttl">Naskah skripsi</h2>
-        <button type="button" class="prog" id="progbtn" aria-expanded="false" aria-controls="todo" title="Lihat yang masih perlu dikerjakan">
-          <span class="pbar"><i style="width:50%;background:#1d7a4a"></i><i style="width:50%;background:#e0a100"></i></span>
-          <span class="pnum">10/10 bagian ditulis</span><span class="chev">▼</span>
-        </button>
+        <span class="prog"><span class="pbar"><i style="width:50%;background:#1d7a4a"></i><i style="width:50%;background:#e0a100"></i></span><span class="pnum">10/10 bagian ditulis</span></span>
       </div>
-      <div class="files">
-        <span class="off" aria-disabled="true"><span class="tg">PDF</span><span class="nm">Draft sidang akhir</span><span class="mt">belum · setelah semhas</span></span>
-        <a href="naskah/naskah-draf-semhas-2026-12-16-v7.pdf"><span class="tg">PDF</span><span class="nm">Draft semhas v7</span><span class="mt">112 hlm · 16 Des 2026</span></a>
-        <details class="log">
-          <summary><span class="nm">Riwayat versi</span><span class="mt">8 versi</span><span class="chev" aria-hidden="true">▼</span></summary>
-          <div class="rail">
+      <div class="tabs" role="tablist" aria-label="Tahap naskah">
+        <button type="button" role="tab" id="t-sempro" aria-controls="p-sempro" aria-selected="false" tabindex="-1">Seminar proposal<i class="n">✓</i></button>
+        <button type="button" role="tab" id="t-semhas" aria-controls="p-semhas" aria-selected="true">Seminar hasil<i class="n">v7</i></button>
+        <button type="button" role="tab" id="t-sidang" aria-controls="p-sidang" aria-selected="false" tabindex="-1">Sidang akhir<i class="n">belum</i></button>
+      </div>
+      <div class="panel one" role="tabpanel" id="p-sempro" aria-labelledby="t-sempro" hidden>
+        <a class="latest" href="naskah/proposal-sempro-2026-07-26.pdf" data-doc data-ord="0" data-name="Proposal · 68 hlm"><span class="tg">PDF</span><span><b>Proposal</b><span class="mt">68 hlm · 26 Jul 2026</span></span><span class="go">Buka</span></a>
+      </div>
+      <div class="panel" role="tabpanel" id="p-semhas" aria-labelledby="t-semhas">
+        <div class="docs">
+          <a class="latest" href="naskah/naskah-draf-semhas-2026-12-16-v7.pdf" data-doc data-name="Draft semhas v7 · 112 hlm"><span class="tg">PDF</span><span><b>Draft terbaru · v7</b><span class="mt">112 hlm · 16 Des 2026</span></span><span class="go">Buka</span></a>
+          <div class="files"><div class="rail">
             <p>16 Des 2026</p>
-            <a href="naskah/naskah-draf-semhas-2026-12-16-v7.pdf"><span class="msg">Data semhas: MOT20 dan MOT17</span><span class="mt"><b>v7</b> · 112 hlm</span></a>
+            <a href="naskah/naskah-draf-semhas-2026-12-16-v7.pdf" data-doc data-ord="7" data-name="Draft semhas v7 · 112 hlm"><span class="msg">Data semhas: MOT20 dan MOT17</span><span class="mt"><b>v7</b> · 112 hlm</span></a>
             <p>15 Des 2026</p>
-            <a href="naskah/naskah-draf-semhas-2026-12-15-v6.pdf"><span class="msg">Format tabel diseragamkan, sitasi dicek ulang</span><span class="mt"><b>v6</b> · 112 hlm</span></a>
-            <a href="naskah/naskah-draf-semhas-2026-12-15-v5.pdf"><span class="msg">Format keterangan gambar, contoh kode</span><span class="mt"><b>v5</b> · 115 hlm</span></a>
-            <a href="naskah/naskah-draf-semhas-2026-12-15-v4.pdf"><span class="msg">Semua sumber dicek dan dikoreksi</span><span class="mt"><b>v4</b> · 110 hlm</span></a>
-            <a href="naskah/naskah-draf-semhas-2026-12-15-v3.pdf"><span class="msg">Isi dikoreksi, lampiran ditambah</span><span class="mt"><b>v3</b> · 110 hlm</span></a>
-            <a href="naskah/naskah-draf-semhas-2026-12-15.pdf"><span class="msg">Format DIKE, halaman awal dilengkapi</span><span class="mt"><b>v2</b> · 107 hlm</span></a>
+            <a href="naskah/naskah-draf-semhas-2026-12-15-v6.pdf" data-doc data-ord="6" data-name="Draft semhas v6 · 112 hlm"><span class="msg">Format tabel diseragamkan, sitasi dicek ulang</span><span class="mt"><b>v6</b> · 112 hlm</span></a>
+            <a href="naskah/naskah-draf-semhas-2026-12-15-v5.pdf" data-doc data-ord="5" data-name="Draft semhas v5 · 115 hlm"><span class="msg">Format keterangan gambar, contoh kode</span><span class="mt"><b>v5</b> · 115 hlm</span></a>
+            <a href="naskah/naskah-draf-semhas-2026-12-15-v4.pdf" data-doc data-ord="4" data-name="Draft semhas v4 · 110 hlm"><span class="msg">Semua sumber dicek dan dikoreksi</span><span class="mt"><b>v4</b> · 110 hlm</span></a>
+            <a href="naskah/naskah-draf-semhas-2026-12-15-v3.pdf" data-doc data-ord="3" data-name="Draft semhas v3 · 110 hlm"><span class="msg">Isi dikoreksi, lampiran ditambah</span><span class="mt"><b>v3</b> · 110 hlm</span></a>
+            <a href="naskah/naskah-draf-semhas-2026-12-15.pdf" data-doc data-ord="2" data-name="Draft semhas v2 · 107 hlm"><span class="msg">Format DIKE, halaman awal dilengkapi</span><span class="mt"><b>v2</b> · 107 hlm</span></a>
             <p>14 Des 2026</p>
-            <a href="naskah/naskah-draf-semhas-2026-12-14.pdf"><span class="msg">Bab 1–6 digabung jadi satu naskah</span><span class="mt"><b>v1</b> · 97 hlm</span></a>
-            <p>26 Jul 2026</p>
-            <a href="naskah/proposal-sempro-2026-07-26.pdf"><span class="msg">Proposal untuk seminar proposal</span><span class="mt"><b>sempro</b> · 68 hlm</span></a>
-          </div>
-        </details>
-      </div>
-      <div class="todo" id="todo" hidden>
-        <section>
-          <h3>Seminar hasil</h3>
+            <a href="naskah/naskah-draf-semhas-2026-12-14.pdf" data-doc data-ord="1" data-name="Draft semhas v1 · 97 hlm"><span class="msg">Bab 1–6 digabung jadi satu naskah</span><span class="mt"><b>v1</b> · 97 hlm</span></a>
+          </div></div>
+        </div>
+        <section class="need">
+          <h3>Sebelum seminar hasil</h3>
           <ul>
             <li>Isi bagian kuning di halaman awal</li>
             <li>Bereskan catatan kuning Bab 4–6</li>
@@ -385,8 +427,13 @@
             <li>Siapkan berkas pendaftaran seminar</li>
           </ul>
         </section>
-        <section>
-          <h3>Sidang akhir</h3>
+      </div>
+      <div class="panel" role="tabpanel" id="p-sidang" aria-labelledby="t-sidang" hidden>
+        <div class="docs">
+          <span class="latest off" aria-disabled="true"><span class="tg">PDF</span><span><b>Draft sidang akhir</b><span class="mt">dibuat setelah seminar hasil</span></span></span>
+        </div>
+        <section class="need">
+          <h3>Sebelum sidang akhir</h3>
           <ul>
             <li>Kerjakan revisi semhas</li>
             <li>Tambah data video toko</li>
@@ -441,24 +488,22 @@
 </script>
 <script>
 {
-  const b = document.getElementById('progbtn'), t = document.getElementById('todo'), card = b.closest('.choice');
-  let timer = null;
-  const set = (open) => {
-    clearTimeout(timer);
-    b.setAttribute('aria-expanded', String(open)); t.hidden = !open;
+  // manuscript card: one tab per stage; arrow keys move between tabs
+  const tabs = [...document.querySelectorAll('#naskah [role=tab]')];
+  const pick = (t, focus) => {
+    tabs.forEach((x) => { const on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+    if (focus) t.focus();
   };
-  b.addEventListener('click', () => set(b.getAttribute('aria-expanded') !== 'true'));
-  // the list hides by itself: when the pointer leaves the card, on a click elsewhere, or with Escape
-  if (matchMedia('(hover: hover)').matches) {
-    card.addEventListener('mouseleave', () => { if (!t.hidden) timer = setTimeout(() => set(false), 600); });
-    card.addEventListener('mouseenter', () => clearTimeout(timer));
-  }
-  document.addEventListener('click', (e) => { if (!t.hidden && !card.contains(e.target)) set(false); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !t.hidden) { set(false); b.focus(); } });
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => pick(t));
+    t.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); pick(tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length], true); }
+    });
+  });
 }
 </script>
 <dialog class="big" id="big" aria-labelledby="bigname">
-  <div class="bar"><b id="bigname"></b><a id="bigpdf" target="_blank" rel="noopener">Buka PDF</a><button type="button" id="bigx" aria-label="Tutup">✕</button></div>
+  <div class="bar"><b id="bigname"></b><span class="step" id="bigstep" hidden><button type="button" id="bigprev" aria-label="Versi sebelumnya" title="Versi sebelumnya">‹</button><button type="button" id="bignext" aria-label="Versi sesudahnya" title="Versi sesudahnya">›</button></span><a id="bigpdf" target="_blank" rel="noopener">Buka PDF</a><button type="button" id="bigx" aria-label="Tutup">✕</button></div>
   <iframe id="bigframe" title="Dokumen PDF"></iframe>
   <div class="sheet" hidden><div><img alt=""></div></div>
 </dialog>
@@ -505,7 +550,25 @@
     li.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target === li && li.tagName !== 'BUTTON') open(); });
   });
   big.addEventListener('click', (e) => { if (e.target === big || e.target.closest('#bigx')) big.close(); });
-  big.addEventListener('close', () => { frame.removeAttribute('src'); setTimeout(() => document.activeElement && document.activeElement.blur()); });
+  big.addEventListener('close', () => { frame.removeAttribute('src'); step.hidden = true; setTimeout(() => document.activeElement && document.activeElement.blur()); });
+  // manuscript versions open on this page too, with two buttons to step to the version before or after;
+  // where a PDF cannot be shown inside a page (most phones) the link opens the file as usual
+  const step = document.getElementById('bigstep'), prev = document.getElementById('bigprev'), next = document.getElementById('bignext');
+  const vers = [...document.querySelectorAll('#naskah a[data-ord]')].sort((a, b) => a.dataset.ord - b.dataset.ord);
+  let at = 0;
+  const show = (i) => {
+    at = i; const a = vers[i];
+    document.getElementById('bigname').textContent = a.dataset.name; document.getElementById('bigpdf').href = a.href;
+    prev.disabled = i === 0; next.disabled = i === vers.length - 1;
+    frame.hidden = false; sheet.hidden = true; frame.src = a.href + '#view=FitH';
+  };
+  document.querySelectorAll('#naskah a[data-doc]').forEach((a) => a.addEventListener('click', (e) => {
+    if (!inline || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault(); step.hidden = false; big.classList.add('wide');
+    show(vers.findIndex((v) => v.getAttribute('href') === a.getAttribute('href')));
+    big.showModal();
+  }));
+  prev.addEventListener('click', () => show(at - 1)); next.addEventListener('click', () => show(at + 1));
 </script>
 </body>
 </html>
