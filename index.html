@@ -106,17 +106,6 @@
   .log summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
   .log .chev { font-size: 0.7rem; transition: transform .2s; }
   .log[open] .chev { transform: rotate(180deg); }
-  .rail { position: relative; border-top: 1px solid var(--rule); padding: 10px 0 8px; }
-  .rail::before { content: ""; position: absolute; left: 18px; top: 46px; bottom: 36px; width: 2px; background: var(--rule); }
-  .rail p { margin: 0; padding: 4px 12px 2px 36px; font-family: var(--mono); font-size: 0.72rem; color: var(--ink-2); position: relative; }
-  .rail p:not(:first-child) { margin-top: 8px; }
-  .files .rail a, .files .rail a:hover { display: block; position: relative; padding: 6px 12px 6px 36px; background: none; }
-  .rail a::before { content: ""; position: absolute; left: 14px; top: 13px; width: 10px; height: 10px; box-sizing: border-box; border: 2px solid var(--accent); border-radius: 50%; background: var(--surface); }
-  .rail p:first-child + a::before { background: var(--accent); }
-  .rail .msg { display: block; font-size: 0.88rem; font-weight: 500; line-height: 1.4; }
-  .files .rail a:hover .msg { text-decoration: underline; }
-  .rail .mt { display: block; }
-  .rail .mt b { font-weight: 500; color: var(--accent); }
   @media (max-width: 480px) {
     .files a, .files .off { grid-template-columns: auto 1fr; row-gap: 0; }
     .files a .tg, .files .off .tg { grid-row: 1 / 3; }
@@ -298,8 +287,23 @@
   .panel.one { grid-template-columns: minmax(0, 1fr); }
   .docs { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
   .docs .files { margin-top: 0; }
-  .docs .rail { border-top: 0; }
-  .docs .rail::before { top: 36px; bottom: 30px; }
+  .hist { border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; }
+  .hist h3 { margin: 0; padding: 7px 12px; display: flex; justify-content: space-between; align-items: baseline; font-family: var(--mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); background: var(--bg); }
+  .hist h3 i { font-style: normal; letter-spacing: 0; text-transform: none; color: var(--ink-2); }
+  .hist a { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 6px 12px; border-top: 1px solid var(--rule); text-decoration: none; color: var(--accent); }
+  .hist a:hover { background: var(--bg); }
+  .hist a:hover .msg { text-decoration: underline; }
+  .hist a:focus-visible, .hist summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .hist .v { font-family: var(--mono); font-size: 0.68rem; font-weight: 500; line-height: 1.5; text-align: center; border: 1px solid var(--accent); border-radius: 999px; }
+  .hist h3 + a .v { background: var(--accent); color: #fff; }
+  .hist .msg { font-size: 0.84rem; font-weight: 500; line-height: 1.35; }
+  .hist .mt { font-family: var(--mono); font-size: 0.68rem; color: var(--ink-2); white-space: nowrap; }
+  .hist .mt i { font-style: normal; }
+  .hist summary { list-style: none; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 6px; padding: 6px 12px; border-top: 1px solid var(--rule); background: var(--bg); font-family: var(--mono); font-size: 0.72rem; font-weight: 500; color: var(--accent); }
+  .hist summary::-webkit-details-marker { display: none; }
+  .hist summary::after { content: ""; width: 6px; height: 6px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .2s; }
+  .hist details[open] summary::after { transform: translateY(2px) rotate(225deg); }
+  @media (max-width: 480px) { .hist .mt i { display: none; } }
   .latest { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 10px; background: var(--accent); color: #fff; text-decoration: none;
             transition: transform .15s, box-shadow .15s; }
   a.latest:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(0, 68, 106, 0.25); }
@@ -403,18 +407,18 @@
       <div class="panel" role="tabpanel" id="p-semhas" aria-labelledby="t-semhas">
         <div class="docs">
           <a class="latest" href="naskah/naskah-draf-semhas-2026-12-16-v7.pdf" data-doc data-name="Draft semhas v7 · 112 hlm"><span class="tg">PDF</span><span><b>Draft terbaru · v7</b><span class="mt">112 hlm · 16 Des 2026</span></span><span class="go">Buka</span></a>
-          <div class="files"><div class="rail">
-            <p>16 Des 2026</p>
-            <a href="naskah/naskah-draf-semhas-2026-12-16-v7.pdf" data-doc data-ord="7" data-name="Draft semhas v7 · 112 hlm"><span class="msg">Data semhas: MOT20 dan MOT17</span><span class="mt"><b>v7</b> · 112 hlm</span></a>
-            <p>15 Des 2026</p>
-            <a href="naskah/naskah-draf-semhas-2026-12-15-v6.pdf" data-doc data-ord="6" data-name="Draft semhas v6 · 112 hlm"><span class="msg">Format tabel diseragamkan, sitasi dicek ulang</span><span class="mt"><b>v6</b> · 112 hlm</span></a>
-            <a href="naskah/naskah-draf-semhas-2026-12-15-v5.pdf" data-doc data-ord="5" data-name="Draft semhas v5 · 115 hlm"><span class="msg">Format keterangan gambar, contoh kode</span><span class="mt"><b>v5</b> · 115 hlm</span></a>
-            <a href="naskah/naskah-draf-semhas-2026-12-15-v4.pdf" data-doc data-ord="4" data-name="Draft semhas v4 · 110 hlm"><span class="msg">Semua sumber dicek dan dikoreksi</span><span class="mt"><b>v4</b> · 110 hlm</span></a>
-            <a href="naskah/naskah-draf-semhas-2026-12-15-v3.pdf" data-doc data-ord="3" data-name="Draft semhas v3 · 110 hlm"><span class="msg">Isi dikoreksi, lampiran ditambah</span><span class="mt"><b>v3</b> · 110 hlm</span></a>
-            <a href="naskah/naskah-draf-semhas-2026-12-15.pdf" data-doc data-ord="2" data-name="Draft semhas v2 · 107 hlm"><span class="msg">Format DIKE, halaman awal dilengkapi</span><span class="mt"><b>v2</b> · 107 hlm</span></a>
-            <p>14 Des 2026</p>
-            <a href="naskah/naskah-draf-semhas-2026-12-14.pdf" data-doc data-ord="1" data-name="Draft semhas v1 · 97 hlm"><span class="msg">Bab 1–6 digabung jadi satu naskah</span><span class="mt"><b>v1</b> · 97 hlm</span></a>
-          </div></div>
+          <div class="hist">
+            <h3>Riwayat<i>7 versi</i></h3>
+            <a href="naskah/naskah-draf-semhas-2026-12-16-v7.pdf" data-doc data-ord="7" data-name="Draft semhas v7 · 112 hlm"><b class="v">v7</b><span class="msg">Data semhas: MOT20 dan MOT17</span><span class="mt">16 Des<i> · 112 hlm</i></span></a>
+            <a href="naskah/naskah-draf-semhas-2026-12-15-v6.pdf" data-doc data-ord="6" data-name="Draft semhas v6 · 112 hlm"><b class="v">v6</b><span class="msg">Format tabel diseragamkan, sitasi dicek ulang</span><span class="mt">15 Des<i> · 112 hlm</i></span></a>
+            <a href="naskah/naskah-draf-semhas-2026-12-15-v5.pdf" data-doc data-ord="5" data-name="Draft semhas v5 · 115 hlm"><b class="v">v5</b><span class="msg">Format keterangan gambar, contoh kode</span><span class="mt">15 Des<i> · 115 hlm</i></span></a>
+            <details><summary>4 versi sebelumnya</summary>
+              <a href="naskah/naskah-draf-semhas-2026-12-15-v4.pdf" data-doc data-ord="4" data-name="Draft semhas v4 · 110 hlm"><b class="v">v4</b><span class="msg">Semua sumber dicek dan dikoreksi</span><span class="mt">15 Des<i> · 110 hlm</i></span></a>
+              <a href="naskah/naskah-draf-semhas-2026-12-15-v3.pdf" data-doc data-ord="3" data-name="Draft semhas v3 · 110 hlm"><b class="v">v3</b><span class="msg">Isi dikoreksi, lampiran ditambah</span><span class="mt">15 Des<i> · 110 hlm</i></span></a>
+              <a href="naskah/naskah-draf-semhas-2026-12-15.pdf" data-doc data-ord="2" data-name="Draft semhas v2 · 107 hlm"><b class="v">v2</b><span class="msg">Format DIKE, halaman awal dilengkapi</span><span class="mt">15 Des<i> · 107 hlm</i></span></a>
+              <a href="naskah/naskah-draf-semhas-2026-12-14.pdf" data-doc data-ord="1" data-name="Draft semhas v1 · 97 hlm"><b class="v">v1</b><span class="msg">Bab 1–6 digabung jadi satu naskah</span><span class="mt">14 Des<i> · 97 hlm</i></span></a>
+            </details>
+          </div>
         </div>
         <section class="need">
           <h3>Sebelum seminar hasil</h3>
