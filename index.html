@@ -290,7 +290,7 @@
   .hist { border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; }
   .hist h3 { margin: 0; padding: 7px 12px; display: flex; justify-content: space-between; align-items: baseline; font-family: var(--mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); background: var(--bg); }
   .hist h3 i { font-style: normal; letter-spacing: 0; text-transform: none; color: var(--ink-2); }
-  .hist a { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 6px 12px; border-top: 1px solid var(--rule); text-decoration: none; color: var(--accent); }
+  .hist a { display: grid; grid-template-columns: 42px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 6px 12px; border-top: 1px solid var(--rule); text-decoration: none; color: var(--accent); }
   .hist a:hover { background: var(--bg); }
   .hist a:hover .msg { text-decoration: underline; }
   .hist a:focus-visible, .hist summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
@@ -384,7 +384,7 @@
     <div class="choice">
       <i class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V11M10 20V5M16 20v-6M2 20h20"/><circle cx="19" cy="6" r="2.2"/></svg></i>
       <a class="main" href="results/?lang=id">Demo dan hasil</a>
-      <div class="mini"><a data-tag="EN" class="en" href="results/?lang=en">English version</a></div>
+      <div class="mini"><a data-tag="EN" class="en" href="results/?lang=en">English version</a><a data-tag="GIT" class="en" href="https://github.com/raghdac/heatmaptrack">Kode</a></div>
       <span class="peek" aria-hidden="true"><img src="video/workspace_MOT20-02.jpg" alt=""></span>
     </div>
     <div class="choice">
@@ -401,7 +401,7 @@
       </div>
       <div class="tabs" role="tablist" aria-label="Tahap naskah">
         <button type="button" role="tab" id="t-sempro" aria-controls="p-sempro" aria-selected="false" tabindex="-1">Seminar proposal<i class="n">✓</i></button>
-        <button type="button" role="tab" id="t-semhas" aria-controls="p-semhas" aria-selected="true">Seminar hasil<i class="n">v14</i></button>
+        <button type="button" role="tab" id="t-semhas" aria-controls="p-semhas" aria-selected="true">Seminar hasil<i class="n">Final</i></button>
         <button type="button" role="tab" id="t-sidang" aria-controls="p-sidang" aria-selected="false" tabindex="-1">Sidang akhir<i class="n">belum</i></button>
       </div>
       <div class="panel one" role="tabpanel" id="p-sempro" aria-labelledby="t-sempro" hidden>
@@ -409,13 +409,14 @@
       </div>
       <div class="panel" role="tabpanel" id="p-semhas" aria-labelledby="t-semhas">
         <div class="docs">
-          <a class="latest" href="naskah/naskah-draf-semhas-2026-12-17-v14.pdf" data-doc data-name="Draft semhas v14 · 109 hlm"><span class="tg">PDF</span><span><b>Draft terbaru · v14</b><span class="mt">109 hlm · 17 Des 2026</span></span><span class="go">Buka</span></a>
+          <a class="latest" href="naskah/naskah-seminar-hasil-final-2026-12-17.pdf" data-doc data-name="Naskah final semhas · 110 hlm"><span class="tg">PDF</span><span><b>Naskah final</b><span class="mt">110 hlm · 17 Des 2026</span></span><span class="go">Buka</span></a>
           <div class="hist">
-            <h3>Riwayat<i>14 versi</i></h3>
+            <h3>Riwayat<i>15 versi</i></h3>
+            <a href="naskah/naskah-seminar-hasil-final-2026-12-17.pdf" data-doc data-ord="15" data-name="Naskah final semhas · 110 hlm"><b class="v">Final</b><span class="msg">Susunan bab sesuai pedoman, link kode</span><span class="mt">17 Des<i> · 110 hlm</i></span></a>
             <a href="naskah/naskah-draf-semhas-2026-12-17-v14.pdf" data-doc data-ord="14" data-name="Draft semhas v14 · 109 hlm"><b class="v">v14</b><span class="msg">Nama penulis sesuai data SIMASTER</span><span class="mt">17 Des<i> · 109 hlm</i></span></a>
             <a href="naskah/naskah-draf-semhas-2026-12-17-v13.pdf" data-doc data-ord="13" data-name="Draft semhas v13 · 109 hlm"><b class="v">v13</b><span class="msg">Prakata: ucapan untuk sahabat diubah</span><span class="mt">17 Des<i> · 109 hlm</i></span></a>
-            <a href="naskah/naskah-draf-semhas-2026-12-17-v12.pdf" data-doc data-ord="12" data-name="Draft semhas v12 · 109 hlm"><b class="v">v12</b><span class="msg">Prakata: ucapan untuk teman KKN dilengkapi</span><span class="mt">17 Des<i> · 109 hlm</i></span></a>
-            <details><summary>11 versi sebelumnya</summary>
+            <details><summary>12 versi sebelumnya</summary>
+              <a href="naskah/naskah-draf-semhas-2026-12-17-v12.pdf" data-doc data-ord="12" data-name="Draft semhas v12 · 109 hlm"><b class="v">v12</b><span class="msg">Prakata: ucapan untuk teman KKN dilengkapi</span><span class="mt">17 Des<i> · 109 hlm</i></span></a>
               <a href="naskah/naskah-draf-semhas-2026-12-16-v11.pdf" data-doc data-ord="11" data-name="Draft semhas v11 · 109 hlm"><b class="v">v11</b><span class="msg">Prakata: penulisan nama sahabat</span><span class="mt">16 Des<i> · 109 hlm</i></span></a>
               <a href="naskah/naskah-draf-semhas-2026-12-16-v10.pdf" data-doc data-ord="10" data-name="Draft semhas v10 · 109 hlm"><b class="v">v10</b><span class="msg">Prakata dilengkapi, spesifikasi komputer tidak diulang</span><span class="mt">16 Des<i> · 109 hlm</i></span></a>
               <a href="naskah/naskah-draf-semhas-2026-12-16-v9.pdf" data-doc data-ord="9" data-name="Draft semhas v9 · 109 hlm"><b class="v">v9</b><span class="msg">Tata letak dipadatkan, ruang kosong dikurangi</span><span class="mt">16 Des<i> · 109 hlm</i></span></a>
@@ -434,10 +435,10 @@
           <h3>Sebelum seminar hasil</h3>
           <ul>
             <li>Tanya sekretariat soal pengajuan seminar lama</li>
-            <li>Kirim naskah v14 ke Prof. Agus</li>
+            <li>Kirim naskah final ke Prof. Agus</li>
             <li>Sepakati tanggal seminar dan penilai</li>
             <li>Daftar seminar di Sistem Thesis</li>
-            <li>Isi titik-titik di halaman awal</li>
+            <li>Isi tanggal ujian dan nama penguji</li>
             <li>Coba demo langsung dari Mac</li>
             <li class="done">Berkas persyaratan seminar lengkap</li>
             <li class="done">Ajukan Tugas Akhir di SIMASTER</li>
