@@ -1,7 +1,7 @@
 # Tracker Heatmap Benchmark
 
 Results page (`results/`) and seminar slides (`slides/`) for the undergraduate thesis "A Comparative Analysis of YOLO and DeepSORT-based
-Tracking Combinations for Customer Movement Heatmap in Retail Environments" (R. Raghda Hassa Parardhya Cornika,
+Tracking Combinations for Customer Movement Heatmap in Retail Environments" (Raden Raghda Hassa Parardhya Cornika,
 Electronics and Instrumentation, Universitas Gadjah Mada).
 
 The page replays saved experiment outputs: one detector (YOLOv8n), three trackers (DeepSORT, ByteTrack, BoT-SORT).
