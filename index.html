@@ -321,6 +321,9 @@
   .need ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
   .need li { font-size: 0.88rem; line-height: 1.4; padding-left: 20px; position: relative; }
   .need li::before { content: ""; position: absolute; left: 0; top: 0.35em; width: 10px; height: 10px; border: 1.5px solid var(--accent); border-radius: 50%; }
+  .need li.done { opacity: 0.6; text-decoration: line-through; }
+  .need li.done::before { background: var(--accent); }
+  .need li.done::after { content: ""; position: absolute; left: 3.5px; top: calc(0.35em + 2px); width: 3px; height: 6px; border: solid var(--bg); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
   .big .step { display: inline-flex; gap: 2px; }
   .big .step[hidden] { display: none; }
   .big .step button { border: 1px solid var(--rule); font-size: 1.2rem; }
@@ -430,7 +433,7 @@
           <h3>Sebelum seminar hasil</h3>
           <ul>
             <li>Isi titik-titik di halaman awal</li>
-            <li>Revisi Bab 4–6 dari hasil bimbingan</li>
+            <li class="done">Revisi Bab 4–6 dari hasil bimbingan</li>
             <li>Tanya Prof. Agus soal data video toko dan susunan bab</li>
             <li>Tunggu verifikasi 5 bimbingan di SIMASTER</li>
             <li>Ajukan Tugas Akhir di SIMASTER</li>
