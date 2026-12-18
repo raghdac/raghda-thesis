@@ -252,6 +252,13 @@
   .timeline { margin: 0; padding: 20px 0 16px; background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; }
   .timeline::before, .timeline::after { top: 29px; }
   .timeline .dot { background: var(--surface); }
+  .tl-card { display: flex; flex-direction: column; align-items: center; padding-bottom: 16px; background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; }
+  .tl-card .timeline { width: 100%; padding-bottom: 14px; background: none; border: 0; border-radius: 0; }
+  .portal { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px 8px 12px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 0.88rem; font-weight: 600; text-decoration: none; transition: transform 0.15s, box-shadow 0.15s; }
+  .portal svg { width: 17px; height: 17px; color: var(--yellow); }
+  .portal .ext { font-size: 0.8rem; font-weight: 600; color: #002c45; background: var(--yellow); border-radius: 999px; padding: 1px 8px; }
+  .portal:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(0, 68, 106, 0.25); }
+  .portal:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
   .choices { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .choice { border-radius: 12px; gap: 10px; padding: 18px 20px 20px; }
   .choice:hover, .choice:focus-within { border-top-color: var(--yellow); }
@@ -367,6 +374,7 @@
       </div>
     </div>
   </header>
+  <div class="tl-card">
   <ol class="timeline" aria-label="Tahapan skripsi">
     <li class="done"><span class="dot">✓</span><b>Seminar proposal</b><span class="when">21 Jul 2026</span><span class="tag">Selesai</span></li>
     <li class="next req-li" tabindex="0"><span class="dot"></span><b>Seminar hasil</b><span class="when">7 Jan 2027</span><span class="tag">Berikutnya</span>
@@ -374,6 +382,8 @@
     <li class="req-li" tabindex="0"><span class="dot"></span><b>Sidang akhir</b><span class="when">Jan 2027</span>
       <button type="button" class="req"><img src="prev/syarat-sidang.jpg" width="760" height="1251" alt="Syarat daftar sidang akhir"></button></li>
   </ol>
+  <a class="portal" href="https://thesis.dcseugm.id/web/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>Sistem Thesis<span class="ext" aria-label="buka di tab baru">↗</span></a>
+  </div>
 
   <main class="choices">
     <div class="choice">
